@@ -22,6 +22,7 @@ export const site: SiteContent = {
   sabores: [
     {
       slug: 'apple',
+      textura: { frente: '/sabores/apple-frente.png' },
       nome: 'Apple',
       frase: 'Maçã verde azedinha que acorda qualquer drink.',
       cor: '#3fa535',
@@ -30,6 +31,7 @@ export const site: SiteContent = {
     },
     {
       slug: 'pessego-morango',
+      textura: { frente: '/sabores/pessego-morango-frente.png' },
       nome: 'Pêssego com Morango',
       frase: 'A dupla mais doce do verão, no seu copo.',
       cor: '#f2a23a',
@@ -38,6 +40,7 @@ export const site: SiteContent = {
     },
     {
       slug: 'melancia',
+      textura: { frente: '/sabores/melancia-frente.png' },
       nome: 'Melancia',
       frase: 'Refrescância de beira de praia em cada gole.',
       cor: '#d8262e',
@@ -46,6 +49,7 @@ export const site: SiteContent = {
     },
     {
       slug: 'coco',
+      textura: { frente: '/sabores/coco-frente.png' },
       nome: 'Coco',
       frase: 'O clássico da Aloha: água de coco que vira gelo.',
       cor: '#7cc242',
@@ -54,6 +58,7 @@ export const site: SiteContent = {
     },
     {
       slug: 'maracuja',
+      textura: { frente: '/sabores/maracuja-frente.png' },
       nome: 'Maracujá',
       frase: 'Tropical, intenso e do jeito que o drink pede.',
       cor: '#f7c21c',
@@ -62,6 +67,7 @@ export const site: SiteContent = {
     },
     {
       slug: 'morango',
+      textura: { frente: '/sabores/morango-frente.png' },
       nome: 'Morango',
       frase: 'Vermelhinho, docinho e sempre pronto pra festa.',
       cor: '#e4343f',
