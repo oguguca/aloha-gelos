@@ -94,9 +94,22 @@ export const site: SiteContent = {
     { pergunta: 'Quero revender. Como funciona?', resposta: 'Chama a gente pelo botão "Quero revender" que explicamos condições e entrega na sua região.' },
   ],
 
-  // Grade do Instagram: coloque as fotos em public/instagram/ e preencha `src`, ex.: '/instagram/01.jpg'.
-  // TODO: 12 fotos reais do @aloha_gelos
-  fotos: Array.from({ length: 12 }, (_, i) => ({ alt: `Foto ${i + 1} do Instagram da Aloha Gelos` })),
+  // Grade do Instagram (fotos do @aloha_gelos em public/instagram/, retrato 4:5).
+  // Para trocar: node scripts/fotos-instagram.mjs <pasta> a.jpg b.jpg ... e ajuste os textos abaixo.
+  fotos: [
+    { src: '/instagram/01.jpg', alt: 'Três amigas brindando com drinks verdes no copo Aloha na fila de um show' },
+    { src: '/instagram/02.jpg', alt: 'Garota bebendo drink de laranja e segurando o saquinho Aloha sabor Laranja' },
+    { src: '/instagram/03.jpg', alt: 'Garota sorrindo na balada com um drink vermelho no copo Aloha' },
+    { src: '/instagram/04.jpg', alt: 'Garota mostrando o copo Aloha com drink vermelho, com o mar ao fundo' },
+    { src: '/instagram/05.jpg', alt: 'Duas amigas numa festa segurando saquinhos de Aloha Melancia' },
+    { src: '/instagram/06.jpg', alt: 'Três amigos no píer segurando a bandeira da Aloha Gelo de Coco' },
+    { src: '/instagram/07.jpg', alt: 'Garota mandando um beijo para o copo Aloha com drink amarelo, na praia' },
+    { src: '/instagram/08.jpg', alt: 'MC cantando ao lado de uma mesa com bebidas e copos Aloha' },
+    { src: '/instagram/09.jpg', alt: 'Equipe de uma adega segurando saquinhos e o balde da Aloha' },
+    { src: '/instagram/10.jpg', alt: 'Garota no mar com o saquinho Aloha e o gelo na taça' },
+    { src: '/instagram/11.jpg', alt: 'Garota numa festa segurando o saquinho Aloha Melancia' },
+    { src: '/instagram/12.jpg', alt: 'Garota brindando com o copo Aloha em frente a balões vermelhos e amarelos' },
+  ],
 
   revenda: {
     titulo: 'Leve Aloha pro seu negócio',
