@@ -10,11 +10,11 @@ describe('createPouchGeometry', () => {
     expect(g.groups.map((gr) => gr.materialIndex)).toEqual([0, 1]);
   });
 
-  it('tem a proporção do saquinho real (1 × 2.5)', () => {
+  it('tem a proporção do saquinho real (1 × 2.3)', () => {
     g.computeBoundingBox();
     const b = g.boundingBox!;
     expect(b.max.x - b.min.x).toBeCloseTo(1, 2);
-    expect(b.max.y - b.min.y).toBeCloseTo(2.5, 2);
+    expect(b.max.y - b.min.y).toBeCloseTo(2.3, 2);
   });
 
   it('estufa no centro e fica selado nas bordas', () => {
@@ -25,7 +25,7 @@ describe('createPouchGeometry', () => {
       const y = pos.getY(i);
       const z = Math.abs(pos.getZ(i));
       if (Math.abs(x) < 1e-6 && Math.abs(y) < 1e-6) zCentro = Math.max(zCentro, z);
-      if (Math.abs(Math.abs(x) - 0.5) < 1e-6 || Math.abs(Math.abs(y) - 1.25) < 1e-6) {
+      if (Math.abs(Math.abs(x) - 0.5) < 1e-6 || Math.abs(Math.abs(y) - 1.15) < 1e-6) {
         zBordaMax = Math.max(zBordaMax, z);
       }
     }

@@ -49,7 +49,7 @@ export const site: SiteContent = {
     },
     {
       slug: 'coco',
-      textura: { frente: '/sabores/coco-frente.png' },
+      textura: { frente: '/sabores/coco-frente.png', verso: '/sabores/coco-frente.png' },
       nome: 'Coco',
       frase: 'O clássico da Aloha: água de coco que vira gelo.',
       cor: '#7cc242',

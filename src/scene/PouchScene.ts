@@ -154,7 +154,7 @@ export class PouchScene {
     // Saquinho à direita do texto no desktop; acima do texto no celular.
     const baseX = retrato ? 0 : Math.min(largo * 0.12, 1.1);
     const baseY = retrato ? 0.55 : 0;
-    const escala = retrato ? 0.58 : 0.7;
+    const escala = retrato ? 0.62 : 0.8;
 
     const sabor = Math.min(index, n - 1);
     if (sabor !== this.saborAtual) {

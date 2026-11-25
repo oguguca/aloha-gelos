@@ -9,7 +9,7 @@ export type PouchOpts = { width?: number; height?: number; bulge?: number; segX?
  * Grupo 0 = frente (+z), grupo 1 = verso (−z). UVs 0–1 em cada face.
  */
 export function createPouchGeometry(opts: PouchOpts = {}): BufferGeometry {
-  const { width = 1, height = 2.5, bulge = 0.12, segX = 32, segY = 80 } = opts;
+  const { width = 1, height = 2.3, bulge = 0.12, segX = 32, segY = 80 } = opts;
 
   const face = (lado: 1 | -1) => {
     const p = new PlaneGeometry(width, height, segX, segY);
