@@ -3,6 +3,7 @@ import './styles/secoes.css';
 import { site } from './content/site';
 import { detectarQualidade, envDoNavegador } from './lib/quality';
 import { saboresAtivos } from './lib/sabores';
+import { validarNumero } from './lib/whatsapp';
 import { initFaq } from './ui/faq';
 import { initMenu } from './ui/menu';
 import { renderPagina } from './ui/render';
@@ -10,6 +11,7 @@ import { renderPagina } from './ui/render';
 const html = document.documentElement;
 const app = document.querySelector<HTMLDivElement>('#app')!;
 renderPagina(app, site);
+if (import.meta.env.DEV) validarNumero(site.whatsapp).forEach((e) => console.warn('[aloha]', e));
 initFaq(app);
 initMenu(app);
 

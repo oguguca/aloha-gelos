@@ -57,9 +57,16 @@ export function initScrollStory(cena: HTMLElement, scene: PouchScene | null, sab
   });
   mostrar(-1);
 
+  // No celular, a barra de endereço some/aparece ao rolar e dispara resize só de altura:
+  // o canvas acompanha, mas o recálculo completo da rolagem só roda quando a largura muda.
+  let largura = innerWidth;
+  let espera = 0;
   const redimensionar = () => {
     scene?.resize();
-    ScrollTrigger.refresh();
+    if (!deveRecalcular(largura, innerWidth)) return;
+    largura = innerWidth;
+    clearTimeout(espera);
+    espera = window.setTimeout(() => ScrollTrigger.refresh(), 200);
   };
   addEventListener('resize', redimensionar);
   addEventListener('orientationchange', redimensionar);
@@ -70,6 +77,13 @@ export function initScrollStory(cena: HTMLElement, scene: PouchScene | null, sab
     lenis.destroy();
     removeEventListener('resize', redimensionar);
     removeEventListener('orientationchange', redimensionar);
-    gsap.set([...blocos, abertura], { clearProps: 'all' });
+    clearTimeout(espera);
+    // Só o que o GSAP animou: 'all' apagaria o --cor inline de cada cartão.
+    gsap.set([...blocos, abertura], { clearProps: 'opacity,visibility,transform' });
   };
+}
+
+/** Recalcular a rolagem só quando a largura muda (girar o celular, redimensionar a janela). */
+export function deveRecalcular(larguraAnterior: number, larguraNova: number): boolean {
+  return larguraAnterior !== larguraNova;
 }
