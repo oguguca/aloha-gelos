@@ -15,9 +15,9 @@ describe('initScrollStory', () => {
     const parar = initScrollStory(cena, null, sabores);
     parar();
 
-    const cap = cena.querySelector<HTMLElement>('article.capitulo[data-slug="melancia"]')!;
-    expect(cap.style.getPropertyValue('--cor')).toBe('#d8262e');
-    expect(cap.style.getPropertyValue('--cor-escura')).toBe('#3f070a');
+    const cap = cena.querySelector<HTMLElement>('article.capitulo[data-slug="morango"]')!;
+    expect(cap.style.getPropertyValue('--cor')).toBe('#e4343f');
+    expect(cap.style.getPropertyValue('--cor-escura')).toBe('#430a0f');
     raiz.remove();
   });
 });

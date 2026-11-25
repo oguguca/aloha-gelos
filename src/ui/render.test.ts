@@ -14,7 +14,8 @@ beforeEach(() => {
 
 describe('renderPagina', () => {
   it('um capítulo por sabor ativo', () => {
-    expect(raiz.querySelectorAll('article.capitulo')).toHaveLength(9);
+    expect(raiz.querySelectorAll('article.capitulo')).toHaveLength(7);
+    expect(raiz.querySelector('[data-slug="melancia"]')).toBeNull();
   });
 
   it('sabor inativo não aparece', () => {
@@ -24,14 +25,14 @@ describe('renderPagina', () => {
     };
     const r = document.createElement('div');
     renderPagina(r, conteudo);
-    expect(r.querySelectorAll('article.capitulo')).toHaveLength(8);
+    expect(r.querySelectorAll('article.capitulo')).toHaveLength(6);
     expect(r.querySelector('[data-slug="pitaya"]')).toBeNull();
   });
 
   it('botão do capítulo leva ao WhatsApp com o sabor', () => {
-    const a = raiz.querySelector<HTMLAnchorElement>('article.capitulo[data-slug="maracuja"] a')!;
+    const a = raiz.querySelector<HTMLAnchorElement>('article.capitulo[data-slug="limao"] a')!;
     expect(a.href).toContain('wa.me/');
-    expect(a.href).toContain(encodeURIComponent('Maracujá'));
+    expect(a.href).toContain(encodeURIComponent('Limão'));
   });
 
   it('tem CTA de revenda e botão flutuante', () => {

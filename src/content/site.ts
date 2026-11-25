@@ -37,7 +37,8 @@ export const site: SiteContent = {
       frase: 'Refrescância de beira de praia em cada gole.',
       cor: '#d8262e',
       corEscura: '#3f070a',
-      ativo: true,
+      // Oculto até chegar o mockup em alta (o recorte atual fica borrado).
+      ativo: false,
     },
     {
       slug: 'coco',
@@ -55,7 +56,8 @@ export const site: SiteContent = {
       frase: 'Tropical, intenso e do jeito que o drink pede.',
       cor: '#f7c21c',
       corEscura: '#4a3805',
-      ativo: true,
+      // Oculto até chegar o mockup em alta (o recorte atual fica borrado).
+      ativo: false,
     },
     {
       slug: 'morango',
@@ -106,7 +108,7 @@ export const site: SiteContent = {
   faq: [
     { pergunta: 'O que é a Aloha Gelos?', resposta: 'Gelo saborizado em saquinho, feito pra deixar seu drink mais gelado e mais gostoso.' },
     { pergunta: 'Como faço um pedido?', resposta: 'É só tocar em qualquer botão de pedido. Ele abre o WhatsApp com a mensagem pronta.' },
-    { pergunta: 'Quais sabores vocês têm?', resposta: 'Apple, Pêssego com Morango, Melancia, Coco, Maracujá, Morango, Laranja, Limão e Pitaya.' },
+    { pergunta: 'Quais sabores vocês têm?', resposta: 'Apple, Pêssego com Morango, Coco, Morango, Laranja, Limão e Pitaya. E vem mais por aí.' },
     { pergunta: 'Quero revender. Como funciona?', resposta: 'Chama a gente pelo botão "Quero revender" que explicamos condições e entrega na sua região.' },
   ],
 

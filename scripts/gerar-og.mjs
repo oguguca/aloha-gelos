@@ -12,7 +12,7 @@ const fundo = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" 
   <text x="70" y="250" font-family="Arial Black, sans-serif" font-size="110" fill="#fff">Aloha</text>
   <text x="74" y="330" font-family="Arial, sans-serif" font-weight="700" font-size="44" fill="#fff">Gelo com sabor</text>
   <text x="74" y="384" font-family="Arial, sans-serif" font-weight="700" font-size="44" fill="#fff">pro seu drink</text>
-  <text x="74" y="450" font-family="Arial, sans-serif" font-size="30" fill="#cfe9c9">9 sabores. Peça pelo WhatsApp.</text>
+  <text x="74" y="450" font-family="Arial, sans-serif" font-size="30" fill="#cfe9c9">7 sabores. Peça pelo WhatsApp.</text>
 </svg>`);
 
 const produtos = await sharp('docs/superpowers/specs/assets/sabores-referencia.png')

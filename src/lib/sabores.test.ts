@@ -13,13 +13,11 @@ const base: Sabor = {
 };
 
 describe('conteúdo dos sabores', () => {
-  it('tem os 9 sabores ativos na ordem do site', () => {
+  it('tem os 7 sabores com mockup ativos na ordem do site', () => {
     expect(saboresAtivos(site.sabores).map((s) => s.slug)).toEqual([
       'apple',
       'pessego-morango',
-      'melancia',
       'coco',
-      'maracuja',
       'morango',
       'laranja',
       'limao',
