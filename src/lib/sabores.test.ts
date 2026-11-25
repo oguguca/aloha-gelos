@@ -13,7 +13,7 @@ const base: Sabor = {
 };
 
 describe('conteúdo dos sabores', () => {
-  it('tem 6 sabores ativos na ordem da embalagem', () => {
+  it('tem os 9 sabores ativos na ordem do site', () => {
     expect(saboresAtivos(site.sabores).map((s) => s.slug)).toEqual([
       'apple',
       'pessego-morango',
@@ -21,12 +21,15 @@ describe('conteúdo dos sabores', () => {
       'coco',
       'maracuja',
       'morango',
+      'laranja',
+      'limao',
+      'pitaya',
     ]);
   });
 
-  it('tem 9 sabores no total, 3 deles modelos inativos', () => {
+  it('todo sabor ativo tem arte de frente', () => {
     expect(site.sabores).toHaveLength(9);
-    expect(site.sabores.filter((s) => !s.ativo)).toHaveLength(3);
+    expect(saboresAtivos(site.sabores).filter((s) => !s.textura?.frente)).toEqual([]);
   });
 
   it('o conteúdo real é válido', () => {

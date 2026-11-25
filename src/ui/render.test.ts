@@ -13,9 +13,19 @@ beforeEach(() => {
 });
 
 describe('renderPagina', () => {
-  it('um capítulo por sabor ativo, nenhum modelo', () => {
-    expect(raiz.querySelectorAll('article.capitulo')).toHaveLength(6);
-    expect(raiz.querySelector('[data-slug="sabor-7"]')).toBeNull();
+  it('um capítulo por sabor ativo', () => {
+    expect(raiz.querySelectorAll('article.capitulo')).toHaveLength(9);
+  });
+
+  it('sabor inativo não aparece', () => {
+    const conteudo: SiteContent = {
+      ...site,
+      sabores: site.sabores.map((s) => (s.slug === 'pitaya' ? { ...s, ativo: false } : s)),
+    };
+    const r = document.createElement('div');
+    renderPagina(r, conteudo);
+    expect(r.querySelectorAll('article.capitulo')).toHaveLength(8);
+    expect(r.querySelector('[data-slug="pitaya"]')).toBeNull();
   });
 
   it('botão do capítulo leva ao WhatsApp com o sabor', () => {

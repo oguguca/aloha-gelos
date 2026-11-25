@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createPouchGeometry } from './pouchGeometry';
+import { createPouchGeometry, fatorAltura } from './pouchGeometry';
 
 describe('createPouchGeometry', () => {
   const g = createPouchGeometry();
@@ -47,5 +47,25 @@ describe('createPouchGeometry', () => {
       expect(uv.getY(i)).toBeGreaterThanOrEqual(0);
       expect(uv.getY(i)).toBeLessThanOrEqual(1);
     }
+  });
+});
+
+describe('fatorAltura', () => {
+  it('arte na mesma proporção da malha não muda a altura', () => {
+    expect(fatorAltura(100, 230)).toBeCloseTo(1);
+  });
+
+  it('arte mais larga (1:1.8) achata o saquinho', () => {
+    expect(fatorAltura(100, 180)).toBeCloseTo(1.8 / 2.3);
+  });
+
+  it('arte sem dimensão conhecida mantém 1', () => {
+    expect(fatorAltura(0, 0)).toBe(1);
+  });
+});
+
+describe('fatorAltura com recorte estreito', () => {
+  it('nunca deixa o saquinho mais alto que a malha padrão', () => {
+    expect(fatorAltura(60, 192)).toBe(1);
   });
 });

@@ -29,3 +29,13 @@ export function createPouchGeometry(opts: PouchOpts = {}): BufferGeometry {
   if (!g) throw new Error('Falha ao montar a geometria do saquinho');
   return g;
 }
+
+/** Altura/largura padrão da malha (saquinho real do Coco). */
+export const PROPORCAO_MALHA = 2.3;
+
+/** Quanto esticar a altura da malha para a arte não deformar (mockups têm proporções diferentes). */
+export function fatorAltura(arteLargura: number, arteAltura: number): number {
+  if (!arteLargura || !arteAltura) return 1;
+  // Recortes antigos (muito estreitos) não podem esticar o saquinho além da altura padrão.
+  return Math.min(1, arteAltura / arteLargura / PROPORCAO_MALHA);
+}

@@ -15,7 +15,7 @@ import {
 import type { Sabor } from '../content/types';
 import type { Qualidade } from '../lib/quality';
 import { chapterAt, lineupPositions, rotationAt } from './chapters';
-import { createPouchGeometry } from './pouchGeometry';
+import { createPouchGeometry, fatorAltura } from './pouchGeometry';
 import { texturaProvisoria, texturaSabor } from './textures';
 
 type Par = { frente: Texture; verso: Texture };
@@ -118,6 +118,13 @@ export class PouchScene {
     f.map = this.texturas[i].frente;
     v.map = this.texturas[i].verso;
     f.needsUpdate = v.needsUpdate = true;
+    // Cada mockup tem sua proporção: a altura da malha acompanha a arte da frente.
+    const img = f.map.image as { width?: number; height?: number } | undefined;
+    m.userData.fy = fatorAltura(img?.width ?? 0, img?.height ?? 0);
+  }
+
+  private escalar(m: Mesh, e: number) {
+    m.scale.set(e, e * ((m.userData.fy as number | undefined) ?? 1), e);
   }
 
   private luzes() {
@@ -169,7 +176,7 @@ export class PouchScene {
 
     if (index < n) {
       p.position.set(baseX, baseY + Math.sin(t * 1.2) * 0.05, 0);
-      p.scale.setScalar(escala);
+      this.escalar(p, escala);
       this.fila.forEach((m) => (m.visible = false));
       return;
     }
@@ -182,13 +189,13 @@ export class PouchScene {
     const s = fator * (retrato ? 0.75 : 0.6);
 
     p.position.set(MathUtils.lerp(baseX, alvos[n - 1], k), MathUtils.lerp(baseY, y, k), 0);
-    p.scale.setScalar(MathUtils.lerp(escala, s, k));
+    this.escalar(p, MathUtils.lerp(escala, s, k));
     p.rotation.y *= 1 - k;
     this.fila.forEach((m, i) => {
       m.visible = true;
       const de = i < (n - 1) / 2 ? -FORA : FORA;
       m.position.set(MathUtils.lerp(de, alvos[i], k), y + Math.sin(t * 1.2 + i) * 0.03, 0);
-      m.scale.setScalar(s);
+      this.escalar(m, s);
       m.rotation.set(Math.sin(t * 0.8 + i) * 0.05, (1 - k) * Math.PI * (de < 0 ? -1 : 1), -0.05);
     });
   }

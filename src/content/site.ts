@@ -1,19 +1,11 @@
-import type { Sabor, SiteContent } from './types';
+import type { SiteContent } from './types';
 
 /**
- * Para lançar um sabor-modelo: preencha nome, frase, cores e textura,
- * coloque as artes em public/sabores/ e mude `ativo` para true.
+ * Para adicionar um sabor: coloque o mockup em artes/originais/ e rode
+ * node scripts/saquinho-png.mjs artes/originais/<slug>-mockup.png <slug>,
+ * depois inclua a entrada abaixo. Use ativo: false para esconder sem apagar.
  * A cena 3D se ajusta sozinha à quantidade de sabores ativos.
  */
-const modelo = (n: number): Sabor => ({
-  slug: `sabor-${n}`,
-  nome: '',
-  frase: '',
-  cor: '#7cc242',
-  corEscura: '#1d3b12',
-  ativo: false,
-});
-
 export const site: SiteContent = {
   // TODO: número real
   whatsapp: '5500000000000',
@@ -22,7 +14,7 @@ export const site: SiteContent = {
   sabores: [
     {
       slug: 'apple',
-      textura: { frente: '/sabores/apple-frente.png' },
+      textura: { frente: '/sabores/apple-frente.png', verso: '/sabores/apple-frente.png' },
       nome: 'Apple',
       frase: 'Maçã verde azedinha que acorda qualquer drink.',
       cor: '#3fa535',
@@ -31,7 +23,7 @@ export const site: SiteContent = {
     },
     {
       slug: 'pessego-morango',
-      textura: { frente: '/sabores/pessego-morango-frente.png' },
+      textura: { frente: '/sabores/pessego-morango-frente.png', verso: '/sabores/pessego-morango-frente.png' },
       nome: 'Pêssego com Morango',
       frase: 'A dupla mais doce do verão, no seu copo.',
       cor: '#f2a23a',
@@ -67,16 +59,40 @@ export const site: SiteContent = {
     },
     {
       slug: 'morango',
-      textura: { frente: '/sabores/morango-frente.png' },
+      textura: { frente: '/sabores/morango-frente.png', verso: '/sabores/morango-frente.png' },
       nome: 'Morango',
       frase: 'Vermelhinho, docinho e sempre pronto pra festa.',
       cor: '#e4343f',
       corEscura: '#430a0f',
       ativo: true,
     },
-    modelo(7),
-    modelo(8),
-    modelo(9),
+    {
+      slug: 'laranja',
+      textura: { frente: '/sabores/laranja-frente.png', verso: '/sabores/laranja-frente.png' },
+      nome: 'Laranja',
+      frase: 'Cítrico na medida, cara de fim de tarde na praia.',
+      cor: '#f28c1e',
+      corEscura: '#4a2504',
+      ativo: true,
+    },
+    {
+      slug: 'limao',
+      textura: { frente: '/sabores/limao-frente.png', verso: '/sabores/limao-frente.png' },
+      nome: 'Limão',
+      frase: 'Azedinho e refrescante, parceiro de toda caipirinha.',
+      cor: '#8cc63f',
+      corEscura: '#25400c',
+      ativo: true,
+    },
+    {
+      slug: 'pitaya',
+      textura: { frente: '/sabores/pitaya-frente.png', verso: '/sabores/pitaya-frente.png' },
+      nome: 'Pitaya',
+      frase: 'Rosa, exótica e impossível de passar despercebida.',
+      cor: '#c2268f',
+      corEscura: '#3b0a2e',
+      ativo: true,
+    },
   ],
 
   beneficios: [
@@ -90,7 +106,7 @@ export const site: SiteContent = {
   faq: [
     { pergunta: 'O que é a Aloha Gelos?', resposta: 'Gelo saborizado em saquinho, feito pra deixar seu drink mais gelado e mais gostoso.' },
     { pergunta: 'Como faço um pedido?', resposta: 'É só tocar em qualquer botão de pedido. Ele abre o WhatsApp com a mensagem pronta.' },
-    { pergunta: 'Quais sabores vocês têm?', resposta: 'Apple, Pêssego com Morango, Melancia, Coco, Maracujá e Morango. E vem mais por aí.' },
+    { pergunta: 'Quais sabores vocês têm?', resposta: 'Apple, Pêssego com Morango, Melancia, Coco, Maracujá, Morango, Laranja, Limão e Pitaya.' },
     { pergunta: 'Quero revender. Como funciona?', resposta: 'Chama a gente pelo botão "Quero revender" que explicamos condições e entrega na sua região.' },
   ],
 
