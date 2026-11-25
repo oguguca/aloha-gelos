@@ -108,8 +108,8 @@ export class PouchScene {
 
   private material(): Material {
     return this.q === 'alta'
-      ? new MeshPhysicalMaterial({ roughness: 0.32, metalness: 0, clearcoat: 0.7, clearcoatRoughness: 0.25 })
-      : new MeshStandardMaterial({ roughness: 0.4, metalness: 0 });
+      ? new MeshPhysicalMaterial({ roughness: 0.32, metalness: 0, clearcoat: 0.7, clearcoatRoughness: 0.25, alphaTest: 0.5 })
+      : new MeshStandardMaterial({ roughness: 0.4, metalness: 0, alphaTest: 0.5 });
   }
 
   private aplicar(m: Mesh, i: number, soSeAtual = false) {
@@ -154,7 +154,7 @@ export class PouchScene {
     // Saquinho à direita do texto no desktop; acima do texto no celular.
     const baseX = retrato ? 0 : Math.min(largo * 0.12, 1.1);
     const baseY = retrato ? 0.55 : 0;
-    const escala = retrato ? 0.85 : 1;
+    const escala = retrato ? 0.62 : 0.85;
 
     const sabor = Math.min(index, n - 1);
     if (sabor !== this.saborAtual) {
@@ -178,8 +178,8 @@ export class PouchScene {
     const k = ease(local * 1.4);
     const fator = Math.min(1, (largo * 0.92) / (n * ESPACO));
     const alvos = lineupPositions(n, ESPACO * fator);
-    const y = retrato ? 0.35 : 0.25;
-    const s = fator * (retrato ? 0.9 : 0.75);
+    const y = retrato ? 0.3 : 0.2;
+    const s = fator * (retrato ? 0.75 : 0.6);
 
     p.position.set(MathUtils.lerp(baseX, alvos[n - 1], k), MathUtils.lerp(baseY, y, k), 0);
     p.scale.setScalar(MathUtils.lerp(escala, s, k));

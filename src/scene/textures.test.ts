@@ -26,9 +26,9 @@ describe('texturaSabor', () => {
 });
 
 describe('texturaProvisoria', () => {
-  it('gera canvas 512×896', () => {
+  it('gera canvas 512×1280 (proporção do saquinho)', () => {
     const t = texturaProvisoria(coco, 'verso');
     const img = t.image as HTMLCanvasElement;
-    expect([img.width, img.height]).toEqual([512, 896]);
+    expect([img.width, img.height]).toEqual([512, 1280]);
   });
 });

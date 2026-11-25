@@ -5,7 +5,7 @@ export type Lado = 'frente' | 'verso';
 type Carregar = (url: string) => Promise<Texture>;
 
 const W = 512;
-const H = 896;
+const H = 1280; // proporção do saquinho real (1 : 2,5)
 const loader = new TextureLoader();
 const carregarPadrao: Carregar = (url) => loader.loadAsync(url);
 
@@ -71,10 +71,10 @@ function desenhar(ctx: CanvasRenderingContext2D, sabor: Sabor, lado: Lado) {
   ctx.textAlign = 'center';
   ctx.fillStyle = '#111';
   ctx.font = '900 110px system-ui, sans-serif';
-  ctx.fillText('ALOHA', W / 2, 300);
+  ctx.fillText('ALOHA', W / 2, 430);
   ctx.fillStyle = '#fff';
   ctx.font = '800 54px system-ui, sans-serif';
-  ctx.fillText(sabor.nome || 'Em breve', W / 2, lado === 'frente' ? 560 : 520);
+  ctx.fillText(sabor.nome || 'Em breve', W / 2, lado === 'frente' ? 800 : 760);
   ctx.font = '600 30px system-ui, sans-serif';
-  ctx.fillText(lado === 'frente' ? 'GELO SABORIZADO' : 'Essencial no seu drink', W / 2, 620);
+  ctx.fillText(lado === 'frente' ? 'GELO SABORIZADO' : 'Essencial no seu drink', W / 2, 880);
 }
