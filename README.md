@@ -42,9 +42,20 @@ São 9 sabores no total, e 3 ficam como modelo (`sabor-7`, `sabor-8`, `sabor-9`,
 
 A cena 3D (capítulos, pontos e alinhamento final) se ajusta sozinha. Rode `npm test`: ele avisa se faltar nome ou se a cor estiver em formato errado.
 
-### Fotos de "Quem provou aprovou"
+### Fotos da seção "Siga a gente no Instagram"
 
-Hoje são blocos coloridos provisórios. Ver o `TODO` em [src/ui/render.ts](src/ui/render.ts).
+- A grade tem 12 fotos: 6×2 no computador e 3×4 no celular.
+- Coloque as fotos em `public/instagram/` no formato **retrato 4:5**, por exemplo 1080×1350.
+- Em `fotos`, dentro de [src/content/site.ts](src/content/site.ts), preencha `src` e `alt` de cada uma:
+
+  ```ts
+  fotos: [
+    { src: '/instagram/01.jpg', alt: 'Galera brindando com Aloha Melancia' },
+    // ...
+  ],
+  ```
+
+- Foto sem `src` aparece como um bloco na cor de um sabor.
 
 ### Imagem de compartilhamento
 

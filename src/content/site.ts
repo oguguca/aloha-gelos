@@ -94,6 +94,10 @@ export const site: SiteContent = {
     { pergunta: 'Quero revender. Como funciona?', resposta: 'Chama a gente pelo botão "Quero revender" que explicamos condições e entrega na sua região.' },
   ],
 
+  // Grade do Instagram: coloque as fotos em public/instagram/ e preencha `src`, ex.: '/instagram/01.jpg'.
+  // TODO: 12 fotos reais do @aloha_gelos
+  fotos: Array.from({ length: 12 }, (_, i) => ({ alt: `Foto ${i + 1} do Instagram da Aloha Gelos` })),
+
   revenda: {
     titulo: 'Leve Aloha pro seu negócio',
     texto: 'Bar, adega, quiosque ou distribuidora: o gelo saborizado que seus clientes vão pedir de novo.',

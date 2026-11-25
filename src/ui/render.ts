@@ -42,21 +42,7 @@ export function renderPagina(raiz: HTMLElement, conteudo: SiteContent): void {
       </ul>
     </div></section>
 
-    <section id="aprovou" class="secao aprovou"><div class="miolo">
-      <h2>Quem provou aprovou</h2>
-      <p>Festa, praia, baile e churrasco: é assim que a galera usa Aloha.</p>
-      <div class="aprovou-grade">
-        ${ativos
-          .slice(0, 6)
-          .map(
-            (s, i) => `<figure class="foto foto-${i}" style="--cor:${s.cor};--cor-escura:${s.corEscura}">
-              <!-- TODO: trocar por foto real do Instagram em public/fotos/ -->
-              <figcaption>Foto da galera com Aloha ${esc(s.nome)}</figcaption></figure>`,
-          )
-          .join('')}
-      </div>
-      <a class="link-insta" href="${esc(conteudo.instagram)}" target="_blank" rel="noopener">Ver mais no Instagram @aloha_gelos</a>
-    </div></section>
+    ${instagram(conteudo, ativos)}
 
     <section id="revenda" class="secao revenda"><div class="miolo">
       <div class="revenda-texto">
@@ -94,6 +80,29 @@ export function renderPagina(raiz: HTMLElement, conteudo: SiteContent): void {
   </div></footer>
 
   <a class="wa-flutuante" href="${wa(MSG.geral)}" target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp">${icone('whatsapp')}</a>`;
+}
+
+/** Grade colada de fotos no estilo do feed do Instagram. Sem arquivo, o bloco usa a cor de um sabor. */
+function instagram(conteudo: SiteContent, ativos: Sabor[]): string {
+  const perfil = esc(conteudo.instagram);
+  const tiles = conteudo.fotos
+    .map((f, i) => {
+      if (f.src) {
+        return `<a href="${perfil}" target="_blank" rel="noopener"><img src="${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy"></a>`;
+      }
+      const s = ativos[i % Math.max(ativos.length, 1)];
+      const estilo = s ? ` style="--cor:${s.cor};--cor-escura:${s.corEscura}"` : '';
+      return `<a class="insta-vazio" href="${perfil}" target="_blank" rel="noopener" aria-label="${esc(f.alt)}"${estilo}></a>`;
+    })
+    .join('');
+  return `
+    <section id="instagram" class="secao instagram"><div class="miolo">
+      <div class="insta-cabeca">
+        <h2>Siga a gente no Instagram!</h2>
+        <a class="btn insta-perfil" href="${perfil}" target="_blank" rel="noopener">@aloha_gelos</a>
+      </div>
+      <div class="insta-grade">${tiles}</div>
+    </div></section>`;
 }
 
 function cena(ativos: Sabor[], wa: (m: string) => string): string {

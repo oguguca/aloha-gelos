@@ -32,7 +32,7 @@ describe('renderPagina', () => {
 
   it('seções na ordem do spec', () => {
     const ids = [...raiz.querySelectorAll('section[id]')].map((s) => s.id);
-    expect(ids).toEqual(['cena', 'beneficios', 'aprovou', 'revenda', 'duvidas']);
+    expect(ids).toEqual(['cena', 'beneficios', 'instagram', 'revenda', 'duvidas']);
   });
 
   it('canvas é decorativo', () => {
@@ -44,6 +44,30 @@ describe('renderPagina', () => {
     const r = document.createElement('div');
     renderPagina(r, vazio);
     expect(r.querySelector('#cena')).toBeNull();
+  });
+});
+
+describe('seção Instagram', () => {
+  it('tem título, botão do perfil e grade de 12 fotos', () => {
+    const sec = raiz.querySelector('#instagram')!;
+    expect(sec.querySelector('h2')?.textContent).toBe('Siga a gente no Instagram!');
+    const perfil = sec.querySelector<HTMLAnchorElement>('a.insta-perfil')!;
+    expect(perfil.textContent?.trim()).toBe('@aloha_gelos');
+    expect(perfil.href).toBe(site.instagram);
+    expect(sec.querySelectorAll('.insta-grade > a')).toHaveLength(12);
+  });
+
+  it('foto com arquivo vira <img> com alt; sem arquivo vira bloco colorido', () => {
+    const conteudo: SiteContent = {
+      ...site,
+      fotos: [{ src: '/instagram/01.jpg', alt: 'Galera brindando com Aloha' }, { alt: 'Sem foto ainda' }],
+    };
+    const r = document.createElement('div');
+    renderPagina(r, conteudo);
+    const tiles = r.querySelectorAll('.insta-grade > a');
+    expect(tiles[0].querySelector('img')?.getAttribute('alt')).toBe('Galera brindando com Aloha');
+    expect(tiles[1].querySelector('img')).toBeNull();
+    expect(tiles[1].classList.contains('insta-vazio')).toBe(true);
   });
 });
 

@@ -15,6 +15,9 @@ export type Sabor = {
 export type Beneficio = { icone: string; titulo: string; texto: string };
 export type Pergunta = { pergunta: string; resposta: string };
 
+/** Foto da grade do Instagram. Sem `src`, aparece um bloco colorido no lugar. */
+export type Foto = { src?: string; alt: string };
+
 export type SiteContent = {
   /** Número que recebe os pedidos. Pode ter máscara: só os dígitos são usados. */
   whatsapp: string;
@@ -22,5 +25,6 @@ export type SiteContent = {
   sabores: Sabor[];
   beneficios: Beneficio[];
   faq: Pergunta[];
+  fotos: Foto[];
   revenda: { titulo: string; texto: string };
 };
