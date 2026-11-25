@@ -30,16 +30,19 @@ export function renderPagina(raiz: HTMLElement, conteudo: SiteContent): void {
   <main>
     ${ativos.length ? cena(ativos, wa) : ''}
 
-    <section id="beneficios" class="beneficios">
-      <h2>Por que Aloha</h2>
+    <section id="beneficios" class="secao beneficios"><div class="miolo">
+      <div class="beneficios-cabeca">
+        <h2>Por que Aloha</h2>
+        <p>Gelo que vira ingrediente: gela, dá sabor e não deixa o drink aguado.</p>
+      </div>
       <ul>
         ${conteudo.beneficios
           .map((b) => `<li>${icone(b.icone)}<h3>${esc(b.titulo)}</h3><p>${esc(b.texto)}</p></li>`)
           .join('')}
       </ul>
-    </section>
+    </div></section>
 
-    <section id="aprovou" class="aprovou">
+    <section id="aprovou" class="secao aprovou"><div class="miolo">
       <h2>Quem provou aprovou</h2>
       <p>Festa, praia, baile e churrasco: é assim que a galera usa Aloha.</p>
       <div class="aprovou-grade">
@@ -53,9 +56,9 @@ export function renderPagina(raiz: HTMLElement, conteudo: SiteContent): void {
           .join('')}
       </div>
       <a class="link-insta" href="${esc(conteudo.instagram)}" target="_blank" rel="noopener">Ver mais no Instagram @aloha_gelos</a>
-    </section>
+    </div></section>
 
-    <section id="revenda" class="revenda">
+    <section id="revenda" class="secao revenda"><div class="miolo">
       <div class="revenda-texto">
         <h2>${esc(conteudo.revenda.titulo)}</h2>
         <p>${esc(conteudo.revenda.texto)}</p>
@@ -64,9 +67,9 @@ export function renderPagina(raiz: HTMLElement, conteudo: SiteContent): void {
       <div class="revenda-pilha" aria-hidden="true">
         ${ativos.map((s) => (s.textura?.frente ? `<img src="${esc(s.textura.frente)}" alt="" loading="lazy">` : '')).join('')}
       </div>
-    </section>
+    </div></section>
 
-    <section id="duvidas" class="duvidas">
+    <section id="duvidas" class="secao duvidas"><div class="miolo">
       <h2>Dúvidas</h2>
       <div class="faq">
         ${conteudo.faq
@@ -78,17 +81,17 @@ export function renderPagina(raiz: HTMLElement, conteudo: SiteContent): void {
           )
           .join('')}
       </div>
-    </section>
+    </div></section>
   </main>
 
-  <footer class="rodape">
+  <footer class="secao rodape"><div class="miolo">
     <a class="marca" href="#">${marca}</a>
     <div class="rodape-links">
       <a href="${wa(MSG.geral)}" target="_blank" rel="noopener">WhatsApp</a>
       <a href="${esc(conteudo.instagram)}" target="_blank" rel="noopener">Instagram</a>
     </div>
     <p class="rodape-direitos">© ${new Date().getFullYear()} Aloha Gelos</p>
-  </footer>
+  </div></footer>
 
   <a class="wa-flutuante" href="${wa(MSG.geral)}" target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp">${icone('whatsapp')}</a>`;
 }

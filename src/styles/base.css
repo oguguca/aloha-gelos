@@ -31,6 +31,8 @@
 
   --borda: 22px;
   --largura: 1180px;
+  --margem: clamp(1.25rem, 6vw, 5rem);
+  --dente: 14px;
 }
 
 *,
