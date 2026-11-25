@@ -154,7 +154,7 @@ export class PouchScene {
     // Saquinho à direita do texto no desktop; acima do texto no celular.
     const baseX = retrato ? 0 : Math.min(largo * 0.12, 1.1);
     const baseY = retrato ? 0.55 : 0;
-    const escala = retrato ? 0.62 : 0.85;
+    const escala = retrato ? 0.58 : 0.7;
 
     const sabor = Math.min(index, n - 1);
     if (sabor !== this.saborAtual) {
@@ -165,7 +165,7 @@ export class PouchScene {
     const p = this.principal;
     p.rotation.y = rotationAt(this.progresso, n);
     p.rotation.x = Math.sin(t * 0.8) * 0.06;
-    p.rotation.z = -0.08 + Math.sin(t * 0.6) * 0.03;
+    p.rotation.z = -0.03 + Math.sin(t * 0.6) * 0.015;
 
     if (index < n) {
       p.position.set(baseX, baseY + Math.sin(t * 1.2) * 0.05, 0);
