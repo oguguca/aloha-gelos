@@ -31,12 +31,12 @@ if (!cena || !canvas || q === 'estatica') {
   html.classList.add('modo-3d');
   try {
     // 3D carregado sob demanda: o HTML aparece antes e o modo estático nem baixa o Three.js.
-    const [{ PouchScene }, { initScrollStory }] = await Promise.all([
+    const [{ PouchScene }, { initCarrossel }] = await Promise.all([
       import('./scene/PouchScene'),
-      import('./scene/scrollStory'),
+      import('./scene/carrossel'),
     ]);
     const scene = new PouchScene(canvas, sabores, q);
-    const parar = initScrollStory(cena, scene, sabores);
+    const parar = initCarrossel(cena, scene, sabores);
     canvas.addEventListener('webglcontextlost', () => {
       parar();
       scene.dispose();

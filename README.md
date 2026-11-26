@@ -1,8 +1,8 @@
 # Aloha Gelos — site
 
-Site de uma página para a Aloha Gelos, com uma cena 3D do saquinho guiada pela rolagem. Todo pedido sai pelo WhatsApp.
+Site de uma página para a Aloha Gelos. Abre com uma vitrine 3D dos sabores: setas, teclado ou arrasto trocam o saquinho, e um círculo com a cor do próximo sabor cobre o fundo. Todo pedido sai pelo WhatsApp.
 
-Feito com Vite + TypeScript, Three.js (3D), GSAP ScrollTrigger e Lenis (rolagem).
+Feito com Vite + TypeScript, Three.js (3D) e GSAP (animações).
 
 ## Rodar
 

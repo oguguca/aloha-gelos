@@ -106,19 +106,21 @@ function instagram(conteudo: SiteContent, ativos: Sabor[]): string {
 }
 
 function cena(ativos: Sabor[], wa: (m: string) => string): string {
+  const primeiro = ativos[0];
   return `
-    <section id="cena" class="cena" style="--trechos:${ativos.length + 1}" aria-label="Sabores">
+    <section id="cena" class="cena" aria-roledescription="carrossel" aria-label="Sabores Aloha"
+      tabindex="-1" style="--cor-atual:${primeiro.cor};--cor-atual-escura:${primeiro.corEscura}">
       <div class="cena-quadro">
         <div class="cena-fundo" aria-hidden="true"></div>
+        <div class="cena-revelar" aria-hidden="true"></div>
+        <p class="cena-palavra" aria-hidden="true">ALOHA</p>
         <canvas class="cena-canvas" aria-hidden="true"></canvas>
-        <div class="cena-abertura">
-          <h1>Gelo com sabor pro seu drink</h1>
-          <p>${ativos.length} sabores. Role pra conhecer cada um.</p>
-        </div>
+        <h1 class="sr-only">Aloha Gelos: gelo saborizado em saquinho pro seu drink</h1>
         <div class="cena-textos">
           ${ativos
             .map(
               (s, i) => `<article class="capitulo" data-slug="${esc(s.slug)}" data-i="${i}"
+                aria-roledescription="sabor" aria-label="${i + 1} de ${ativos.length}: ${esc(s.nome)}"
                 style="--cor:${s.cor};--cor-escura:${s.corEscura}">
                 ${s.textura?.frente ? `<img class="capitulo-img" src="${esc(s.textura.frente)}" alt="Saquinho Aloha sabor ${esc(s.nome)}" loading="lazy">` : ''}
                 <h2>${esc(s.nome)}</h2>
@@ -127,17 +129,13 @@ function cena(ativos: Sabor[], wa: (m: string) => string): string {
               </article>`,
             )
             .join('')}
-          <div class="final">
-            <h2>Escolhe o seu</h2>
-            <div class="final-acoes">
-              <a class="btn" href="${wa(MSG.geral)}" target="_blank" rel="noopener">Quero pedir</a>
-              <a class="btn btn-claro" href="${wa(MSG.revenda)}" target="_blank" rel="noopener">Quero revender</a>
-            </div>
-          </div>
         </div>
+        <button class="seta seta-anterior" type="button" aria-label="Sabor anterior">‹</button>
+        <button class="seta seta-proximo" type="button" aria-label="Próximo sabor">›</button>
         <ol class="pontos" aria-hidden="true">
-          ${ativos.map((s) => `<li style="--cor:${s.cor}"></li>`).join('')}<li class="pontos-final"></li>
+          ${ativos.map((s) => `<li style="--cor:${s.cor}"></li>`).join('')}
         </ol>
+        <p class="sr-only" aria-live="polite"></p>
       </div>
     </section>`;
 }

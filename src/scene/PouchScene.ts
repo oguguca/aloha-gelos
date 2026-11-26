@@ -1,7 +1,7 @@
+import { gsap } from 'gsap';
 import {
   AmbientLight,
   DirectionalLight,
-  Group,
   MathUtils,
   Mesh,
   MeshPhysicalMaterial,
@@ -14,37 +14,33 @@ import {
 } from 'three';
 import type { Sabor } from '../content/types';
 import type { Qualidade } from '../lib/quality';
-import { chapterAt, lineupPositions, rotationAt } from './chapters';
+import type { CenaSaquinho } from './carrossel';
 import { createPouchGeometry, fatorAltura } from './pouchGeometry';
 import { texturaProvisoria, texturaSabor } from './textures';
 
 type Par = { frente: Texture; verso: Texture };
 
-const ESPACO = 0.95; // distância entre saquinhos no alinhamento final
-const FORA = 7; // de onde os saquinhos entram (x)
-const ease = (t: number) => 1 - Math.pow(1 - MathUtils.clamp(t, 0, 1), 3);
+/** O que a troca de sabor anima; o loop lê esses valores a cada quadro. */
+type Estado = { giro: number; x: number; inclinacao: number; escala: number };
 
-/** Cena 3D: um saquinho central que gira e troca de sabor, e o alinhamento final. */
-export class PouchScene {
+/** Cena 3D da vitrine: um saquinho no centro que, a cada troca, gira, sai de lado e volta com o novo sabor. */
+export class PouchScene implements CenaSaquinho {
   private renderer: WebGLRenderer;
   private scene = new Scene();
   private camera = new PerspectiveCamera(32, 1, 0.1, 50);
-  private principal: Mesh;
-  private grupo = new Group();
-  private fila: Mesh[] = [];
+  private saquinho: Mesh;
   private texturas: Par[];
-  private progresso = 0;
-  private saborAtual = -1;
+  private saborAtual = 0;
+  private estado: Estado = { giro: 0, x: 0, inclinacao: 0, escala: 1 };
+  private animacao: gsap.core.Timeline | null = null;
   private raf = 0;
   private visivel = true;
   private observador: IntersectionObserver;
   private canvas: HTMLCanvasElement;
-  private sabores: Sabor[];
   private q: Exclude<Qualidade, 'estatica'>;
 
   constructor(canvas: HTMLCanvasElement, sabores: Sabor[], q: Exclude<Qualidade, 'estatica'>) {
     this.canvas = canvas;
-    this.sabores = sabores;
     this.q = q;
     this.renderer = new WebGLRenderer({ canvas, antialias: q === 'alta', alpha: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(q === 'alta' ? Math.min(devicePixelRatio, 2) : 1);
@@ -55,35 +51,36 @@ export class PouchScene {
     sabores.forEach((s, i) => {
       Promise.all([texturaSabor(s, 'frente'), texturaSabor(s, 'verso')]).then(([frente, verso]) => {
         this.texturas[i] = { frente, verso };
-        this.aplicar(this.principal, i, true);
-        if (i < this.fila.length) this.aplicar(this.fila[i], i);
+        if (i === this.saborAtual) this.aplicar(i);
       });
     });
 
-    const geo = createPouchGeometry();
-    this.principal = new Mesh(geo, [this.material(), this.material()]);
-    this.grupo.add(this.principal);
-    // Um saquinho na fila para cada sabor, exceto o último: ele é o próprio saquinho principal.
-    for (let i = 0; i < sabores.length - 1; i++) {
-      const m = new Mesh(geo, [this.material(), this.material()]);
-      this.aplicar(m, i);
-      m.visible = false;
-      this.fila.push(m);
-      this.grupo.add(m);
-    }
-    this.scene.add(this.grupo);
+    this.saquinho = new Mesh(createPouchGeometry(), [this.material(), this.material()]);
+    this.aplicar(0);
+    this.scene.add(this.saquinho);
     this.luzes();
 
     this.observador = new IntersectionObserver(([e]) => (this.visivel = e.isIntersecting));
     this.observador.observe(canvas);
 
     this.resize();
-    this.setProgress(0);
     this.loop();
   }
 
-  setProgress(p: number): void {
-    this.progresso = MathUtils.clamp(p, 0, 1);
+  /** Gira o saquinho para fora pelo lado da direção, troca a arte e traz de volta pelo outro lado. */
+  trocar(indice: number, direcao: 1 | -1): void {
+    this.animacao?.progress(1).kill();
+    const e = this.estado;
+    this.animacao = gsap
+      .timeline()
+      .to(e, { giro: e.giro + direcao * Math.PI, x: -direcao * 1.6, inclinacao: direcao * 0.45, escala: 0.8, duration: 0.38, ease: 'power2.in' })
+      .add(() => {
+        this.saborAtual = indice;
+        this.aplicar(indice);
+        e.x = direcao * 1.6;
+        e.inclinacao = -direcao * 0.45;
+      })
+      .to(e, { giro: e.giro + direcao * Math.PI * 2, x: 0, inclinacao: 0, escala: 1, duration: 0.7, ease: 'back.out(1.4)' });
   }
 
   resize(): void {
@@ -96,9 +93,10 @@ export class PouchScene {
 
   dispose(): void {
     cancelAnimationFrame(this.raf);
+    this.animacao?.kill();
     this.observador.disconnect();
-    this.principal.geometry.dispose();
-    [this.principal, ...this.fila].forEach((m) => (m.material as Material[]).forEach((mt) => mt.dispose()));
+    this.saquinho.geometry.dispose();
+    (this.saquinho.material as Material[]).forEach((mt) => mt.dispose());
     this.texturas.forEach((t) => {
       t.frente.dispose();
       t.verso.dispose();
@@ -112,37 +110,26 @@ export class PouchScene {
       : new MeshStandardMaterial({ roughness: 0.4, metalness: 0, alphaTest: 0.5 });
   }
 
-  private aplicar(m: Mesh, i: number, soSeAtual = false) {
-    if (soSeAtual && i !== this.saborAtual) return;
-    const [f, v] = m.material as MeshStandardMaterial[];
+  private aplicar(i: number) {
+    const [f, v] = this.saquinho.material as MeshStandardMaterial[];
     f.map = this.texturas[i].frente;
     v.map = this.texturas[i].verso;
     f.needsUpdate = v.needsUpdate = true;
     // Cada mockup tem sua proporção: a altura da malha acompanha a arte da frente.
     const img = f.map.image as { width?: number; height?: number } | undefined;
-    m.userData.fy = fatorAltura(img?.width ?? 0, img?.height ?? 0);
-  }
-
-  private escalar(m: Mesh, e: number) {
-    m.scale.set(e, e * ((m.userData.fy as number | undefined) ?? 1), e);
+    this.saquinho.userData.fy = fatorAltura(img?.width ?? 0, img?.height ?? 0);
   }
 
   private luzes() {
     this.scene.add(new AmbientLight(0xffffff, 0.9));
     const frente = new DirectionalLight(0xffffff, 1.4);
     frente.position.set(1.5, 2, 5);
-    // Luz forte por trás: contorno brilhante sobre o fundo escuro.
+    // Luz forte por trás: contorno brilhante sobre o fundo.
     const tras = new DirectionalLight(0xffffff, 3);
     tras.position.set(0, 1.5, -4);
     const lado = new DirectionalLight(0xfff4d6, 3);
     lado.position.set(-4, 0.5, -2);
     this.scene.add(frente, tras, lado);
-  }
-
-  /** Largura visível no plano z=0, para encaixar a fila na tela. */
-  private larguraVisivel() {
-    const alt = 2 * Math.tan(MathUtils.degToRad(this.camera.fov / 2)) * this.camera.position.z;
-    return alt * this.camera.aspect;
   }
 
   private loop = () => {
@@ -153,50 +140,19 @@ export class PouchScene {
   };
 
   private atualizar(t: number) {
-    const n = this.sabores.length;
-    const { index, local } = chapterAt(this.progresso, n);
     const retrato = this.camera.aspect < 0.9;
-    const largo = this.larguraVisivel();
+    const e = this.estado;
+    const base = retrato ? 0.62 : 0.68;
+    const s = base * e.escala;
+    const p = this.saquinho;
 
-    // Saquinho à direita do texto no desktop; acima do texto no celular.
-    const baseX = retrato ? 0 : Math.min(largo * 0.12, 1.1);
-    const baseY = retrato ? 0.55 : 0;
-    const escala = retrato ? 0.62 : 0.8;
-
-    const sabor = Math.min(index, n - 1);
-    if (sabor !== this.saborAtual) {
-      this.saborAtual = sabor;
-      this.aplicar(this.principal, sabor);
-    }
-
-    const p = this.principal;
-    p.rotation.y = rotationAt(this.progresso, n);
-    p.rotation.x = Math.sin(t * 0.8) * 0.06;
-    p.rotation.z = -0.03 + Math.sin(t * 0.6) * 0.015;
-
-    if (index < n) {
-      p.position.set(baseX, baseY + Math.sin(t * 1.2) * 0.05, 0);
-      this.escalar(p, escala);
-      this.fila.forEach((m) => (m.visible = false));
-      return;
-    }
-
-    // Alinhamento final: todos lado a lado, encaixados na largura da tela.
-    const k = ease(local * 1.4);
-    const fator = Math.min(1, (largo * 0.92) / (n * ESPACO));
-    const alvos = lineupPositions(n, ESPACO * fator);
-    const y = retrato ? 0.3 : 0.2;
-    const s = fator * (retrato ? 0.75 : 0.6);
-
-    p.position.set(MathUtils.lerp(baseX, alvos[n - 1], k), MathUtils.lerp(baseY, y, k), 0);
-    this.escalar(p, MathUtils.lerp(escala, s, k));
-    p.rotation.y *= 1 - k;
-    this.fila.forEach((m, i) => {
-      m.visible = true;
-      const de = i < (n - 1) / 2 ? -FORA : FORA;
-      m.position.set(MathUtils.lerp(de, alvos[i], k), y + Math.sin(t * 1.2 + i) * 0.03, 0);
-      this.escalar(m, s);
-      m.rotation.set(Math.sin(t * 0.8 + i) * 0.05, (1 - k) * Math.PI * (de < 0 ? -1 : 1), -0.05);
-    });
+    // Balanço suave em repouso, somado ao giro da troca.
+    p.rotation.y = e.giro + Math.sin(t * 0.6) * 0.28;
+    p.rotation.x = Math.sin(t * 0.8) * 0.05;
+    p.rotation.z = e.inclinacao + Math.sin(t * 0.5) * 0.02;
+    p.position.set(e.x, (retrato ? 0.05 : -0.22) + Math.sin(t * 1.2) * 0.05, 0);
+    p.scale.set(s, s * ((p.userData.fy as number | undefined) ?? 1), s);
+    // Afasta um pouco quando sai de lado, para dar profundidade.
+    p.position.z = MathUtils.lerp(0, -0.8, Math.min(1, Math.abs(e.x) / 1.6));
   }
 }
