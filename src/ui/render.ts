@@ -1,4 +1,4 @@
-import type { Foto, Sabor, SiteContent } from '../content/types';
+import type { Sabor, SiteContent } from '../content/types';
 import { saboresAtivos } from '../lib/sabores';
 import { MSG, linkWhatsApp } from '../lib/whatsapp';
 import { icone } from './icones';
@@ -82,45 +82,29 @@ export function renderPagina(raiz: HTMLElement, conteudo: SiteContent): void {
   <a class="wa-flutuante" href="${wa(MSG.geral)}" target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp">${icone('whatsapp')}</a>`;
 }
 
-/** Posições de destaque: nessa ordem, 3 grandes (2×2) + 3 verticais (1×2) + 6 quadradas fecham 6×4 exato, sem buraco. */
-const GRANDES = new Set([0, 8, 10]);
-const ALTAS = new Set([2, 4, 7]);
-
-/**
- * Instagram em mosaico (bento): cada foto uma única vez, sem moldura nem efeito por cima.
- * Algumas fotos ganham destaque (grandes ou verticais) para o olho ter onde pousar.
- */
+/** Grade colada de fotos no estilo do feed do Instagram. Sem arquivo, o bloco usa a cor de um sabor. */
 function instagram(conteudo: SiteContent, ativos: Sabor[]): string {
   const perfil = esc(conteudo.instagram);
-  const fotos = conteudo.fotos
-    .map((f: Foto, i) => {
-      const forma = GRANDES.has(i) ? ' grande' : ALTAS.has(i) ? ' alta' : '';
-      const s = ativos[i % Math.max(ativos.length, 1)];
-      const cor = s ? ` style="--cor:${s.cor};--cor-escura:${s.corEscura}"` : '';
-      if (!f.src) {
-        return `<a class="insta-foto${forma} insta-vazio" href="${perfil}" target="_blank" rel="noopener" aria-label="${esc(f.alt)}"${cor}></a>`;
+  const tiles = conteudo.fotos
+    .map((f, i) => {
+      if (f.src) {
+        return `<a href="${perfil}" target="_blank" rel="noopener"><img src="${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy"></a>`;
       }
-      return `<a class="insta-foto${forma}" href="${perfil}" target="_blank" rel="noopener">
-        <img src="${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy">
-        <span class="insta-ver" aria-hidden="true">${icone('instagram')}Ver no Instagram</span>
-      </a>`;
+      const s = ativos[i % Math.max(ativos.length, 1)];
+      const estilo = s ? ` style="--cor:${s.cor};--cor-escura:${s.corEscura}"` : '';
+      return `<a class="insta-vazio" href="${perfil}" target="_blank" rel="noopener" aria-label="${esc(f.alt)}"${estilo}></a>`;
     })
     .join('');
-
   return `
-    <section id="instagram" class="secao instagram">
-      <div class="miolo">
-        <div class="insta-cabeca">
-          <div>
-            <h2>Aloha no copo da galera</h2>
-            <p>Praia, baile, show e churrasco. Marca a gente que seu drink aparece aqui.</p>
-          </div>
-          <a class="btn insta-perfil" href="${perfil}" target="_blank" rel="noopener">${icone('instagram')}@aloha_gelos</a>
-        </div>
-        <div class="insta-bento">${fotos}</div>
+    <section id="instagram" class="secao instagram"><div class="miolo">
+      <div class="insta-cabeca">
+        <h2>Siga a gente no Instagram!</h2>
+        <a class="btn insta-perfil" href="${perfil}" target="_blank" rel="noopener">@aloha_gelos</a>
       </div>
-    </section>`;
+      <div class="insta-grade">${tiles}</div>
+    </div></section>`;
 }
+
 
 function cena(ativos: Sabor[], wa: (m: string) => string): string {
   const primeiro = ativos[0];

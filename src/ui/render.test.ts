@@ -59,31 +59,13 @@ describe('renderPagina', () => {
 });
 
 describe('seção Instagram', () => {
-  const sec = () => raiz.querySelector('#instagram')!;
-  const fotos = (r: ParentNode) => [...r.querySelectorAll<HTMLAnchorElement>('.insta-bento > a')];
-
-  it('tem título, botão do perfil e mosaico com as 12 fotos', () => {
-    expect(sec().querySelector('h2')?.textContent).toBe('Aloha no copo da galera');
-    const perfil = sec().querySelector<HTMLAnchorElement>('a.insta-perfil')!;
+  it('tem título, botão do perfil e grade de 12 fotos', () => {
+    const sec = raiz.querySelector('#instagram')!;
+    expect(sec.querySelector('h2')?.textContent).toBe('Siga a gente no Instagram!');
+    const perfil = sec.querySelector<HTMLAnchorElement>('a.insta-perfil')!;
     expect(perfil.textContent?.trim()).toBe('@aloha_gelos');
     expect(perfil.href).toBe(site.instagram);
-    expect(fotos(sec())).toHaveLength(12);
-  });
-
-  it('cada foto aparece uma única vez, sem cópias escondidas', () => {
-    const srcs = fotos(sec()).map((a) => a.querySelector('img')?.getAttribute('src'));
-    expect(new Set(srcs).size).toBe(12);
-    expect(sec().querySelectorAll('[aria-hidden="true"] img')).toHaveLength(0);
-  });
-
-  it('mosaico com destaques: 3 grandes e 3 verticais (fecha 6×4 sem buraco)', () => {
-    expect(sec().querySelectorAll('.insta-bento > .grande')).toHaveLength(3);
-    expect(sec().querySelectorAll('.insta-bento > .alta')).toHaveLength(3);
-  });
-
-  it('sem fita nem molduras sobre as fotos', () => {
-    expect(sec().querySelector('.fita')).toBeNull();
-    expect(sec().querySelector('.saquinho-foto')).toBeNull();
+    expect(sec.querySelectorAll('.insta-grade > a')).toHaveLength(12);
   });
 
   it('foto com arquivo vira <img> com alt; sem arquivo vira bloco colorido', () => {
@@ -93,12 +75,13 @@ describe('seção Instagram', () => {
     };
     const r = document.createElement('div');
     renderPagina(r, conteudo);
-    const f = fotos(r);
-    expect(f[0].querySelector('img')?.getAttribute('alt')).toBe('Galera brindando com Aloha');
-    expect(f[1].querySelector('img')).toBeNull();
-    expect(f[1].getAttribute('aria-label')).toBe('Sem foto ainda');
+    const tiles = r.querySelectorAll('.insta-grade > a');
+    expect(tiles[0].querySelector('img')?.getAttribute('alt')).toBe('Galera brindando com Aloha');
+    expect(tiles[1].querySelector('img')).toBeNull();
+    expect(tiles[1].classList.contains('insta-vazio')).toBe(true);
   });
 });
+
 
 describe('initFaq', () => {
   it('abre a resposta ao clicar na pergunta', () => {
