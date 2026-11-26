@@ -13,6 +13,15 @@ export const site: SiteContent = {
 
   sabores: [
     {
+      slug: 'coco',
+      textura: { frente: '/sabores/coco-frente.png', verso: '/sabores/coco-frente.png' },
+      nome: 'Coco',
+      frase: 'O clássico da Aloha: água de coco que vira gelo.',
+      cor: '#7cc242',
+      corEscura: '#1d3b12',
+      ativo: true,
+    },
+    {
       slug: 'apple',
       textura: { frente: '/sabores/apple-frente.png', verso: '/sabores/apple-frente.png' },
       nome: 'Apple',
@@ -39,15 +48,6 @@ export const site: SiteContent = {
       corEscura: '#3f070a',
       // Oculto até chegar o mockup em alta (o recorte atual fica borrado).
       ativo: false,
-    },
-    {
-      slug: 'coco',
-      textura: { frente: '/sabores/coco-frente.png', verso: '/sabores/coco-frente.png' },
-      nome: 'Coco',
-      frase: 'O clássico da Aloha: água de coco que vira gelo.',
-      cor: '#7cc242',
-      corEscura: '#1d3b12',
-      ativo: true,
     },
     {
       slug: 'maracuja',
@@ -108,7 +108,7 @@ export const site: SiteContent = {
   faq: [
     { pergunta: 'O que é a Aloha Gelos?', resposta: 'Gelo saborizado em saquinho, feito pra deixar seu drink mais gelado e mais gostoso.' },
     { pergunta: 'Como faço um pedido?', resposta: 'É só tocar em qualquer botão de pedido. Ele abre o WhatsApp com a mensagem pronta.' },
-    { pergunta: 'Quais sabores vocês têm?', resposta: 'Apple, Pêssego com Morango, Coco, Morango, Laranja, Limão e Pitaya. E vem mais por aí.' },
+    { pergunta: 'Quais sabores vocês têm?', resposta: 'Coco (o tradicional), Apple, Pêssego com Morango, Morango, Laranja, Limão e Pitaya. E vem mais por aí.' },
     { pergunta: 'Quero revender. Como funciona?', resposta: 'Chama a gente pelo botão "Quero revender" que explicamos condições e entrega na sua região.' },
   ],
 
