@@ -60,8 +60,7 @@ describe('renderPagina', () => {
 
 describe('seção Instagram', () => {
   const sec = () => raiz.querySelector('#instagram')!;
-  // Cópias para o loop infinito ficam fora do leitor de tela e do Tab.
-  const fotosReais = (r: ParentNode) => [...r.querySelectorAll<HTMLAnchorElement>('.saquinho-foto:not([aria-hidden])')];
+  const fotosReais = (r: ParentNode) => [...r.querySelectorAll<HTMLAnchorElement>('.saquinho-foto')];
 
   it('tem título, botão do perfil e as 12 fotos uma vez cada', () => {
     expect(sec().querySelector('h2')?.textContent).toBe('Aloha no copo da galera');
@@ -71,13 +70,12 @@ describe('seção Instagram', () => {
     expect(fotosReais(sec())).toHaveLength(12);
   });
 
-  it('duas fileiras que andam em sentidos opostos, com cópias escondidas para o loop', () => {
-    expect(sec().querySelectorAll('.trilho')).toHaveLength(2);
-    expect(sec().querySelector('.trilho-volta')).not.toBeNull();
-    const copias = sec().querySelectorAll<HTMLElement>('.saquinho-foto[aria-hidden="true"]');
-    // Cada fileira repete 4x (1 real + 3 cópias) para cobrir telas largas sem buraco.
-    expect(copias).toHaveLength(36);
-    copias.forEach((c) => expect(c.getAttribute('tabindex')).toBe('-1'));
+  it('mural sem repetição: cada foto aparece uma única vez', () => {
+    expect(sec().querySelector('.mural')).not.toBeNull();
+    expect(sec().querySelectorAll('.saquinho-foto')).toHaveLength(12);
+    expect(sec().querySelectorAll('.saquinho-foto[aria-hidden]')).toHaveLength(0);
+    const srcs = [...sec().querySelectorAll('.saquinho-foto img')].map((i) => i.getAttribute('src'));
+    expect(new Set(srcs).size).toBe(srcs.length);
   });
 
   it('fita com o @ do perfil é decorativa', () => {

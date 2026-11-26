@@ -44,7 +44,7 @@ A cena 3D (capítulos, pontos e alinhamento final) se ajusta sozinha. Rode `npm 
 
 ### Fotos da seção "Aloha no copo da galera" (Instagram)
 
-- São 12 fotos em duas fileiras que andam sozinhas (6 em cada), cada uma dentro de uma moldura de saquinho na cor de um sabor.
+- São 12 fotos num mural (6×2 no computador, 3×4 no celular), cada uma uma única vez, dentro de uma moldura de saquinho na cor de um sabor.
 - Coloque as fotos em `public/instagram/` no formato **retrato 4:5**, por exemplo 1080×1350.
 - Em `fotos`, dentro de [src/content/site.ts](src/content/site.ts), preencha `src` e `alt` de cada uma:
 

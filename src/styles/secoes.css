@@ -460,31 +460,30 @@
   font-size: var(--t-1);
 }
 
-.insta-trilhos {
+/* Mural: as 12 fotos uma vez cada, em onda, com a fita do @ passando por trás. */
+.mural {
+  position: relative;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 1rem var(--margem) 2rem;
+}
+/* A fita atravessa a tela inteira, mesmo com o mural centralizado. */
+.mural .fita {
+  position: absolute;
+  left: calc(50% - 52vw);
+  width: 104vw;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 0;
+}
+.mural-fotos {
+  position: relative;
+  z-index: 1;
   display: grid;
-  gap: 1.4rem;
-  rotate: -3deg;
-  margin: 0 -4vw;
+  grid-template-columns: repeat(6, 1fr);
+  gap: clamp(1rem, 2vw, 1.75rem) clamp(0.8rem, 1.6vw, 1.4rem);
 }
-.trilho {
-  overflow: hidden;
-  padding: 0.6rem 0;
-}
-.trilho-faixa {
-  display: flex;
-  gap: clamp(0.9rem, 1.6vw, 1.5rem);
-  width: max-content;
-  animation: trilho 48s linear infinite;
-}
-.trilho-volta .trilho-faixa {
-  animation-direction: reverse;
-  animation-duration: 56s;
-}
-.insta-trilhos:hover .trilho-faixa,
-.insta-trilhos:focus-within .trilho-faixa {
-  animation-play-state: paused;
-}
-@keyframes trilho {
+@keyframes fita {
   to {
     translate: -50% 0;
   }
@@ -493,9 +492,9 @@
 /* A moldura é o próprio saquinho: cor do sabor e selo serrilhado em cima e embaixo. */
 .saquinho-foto {
   --dente-foto: 9px;
-  flex: none;
+  --sobe: 0px;
+  --gira: 0deg;
   display: block;
-  width: clamp(150px, 15vw, 220px);
   padding: 22px 9px;
   background: linear-gradient(var(--cor, var(--folha)), var(--cor-escura, var(--palmeira)));
   -webkit-mask:
@@ -508,17 +507,23 @@
     linear-gradient(#000 0 0) center / 100% calc(100% - var(--dente-foto) * 2) no-repeat;
   transition: translate 0.25s ease, rotate 0.25s ease;
 }
-.saquinho-foto:nth-child(odd) {
-  rotate: -2deg;
+/* Onda: cada coluna numa altura e inclinação diferente, como adesivos colados à mão. */
+.saquinho-foto {
+  position: relative;
+  rotate: var(--gira);
+  translate: 0 var(--sobe);
 }
-.saquinho-foto:nth-child(even) {
-  rotate: 2.5deg;
-  translate: 0 10px;
-}
+.saquinho-foto:nth-child(6n + 1) { --gira: -3deg; --sobe: 18px; }
+.saquinho-foto:nth-child(6n + 2) { --gira: 2deg; --sobe: -10px; }
+.saquinho-foto:nth-child(6n + 3) { --gira: -1.5deg; --sobe: 26px; }
+.saquinho-foto:nth-child(6n + 4) { --gira: 3deg; --sobe: 0px; }
+.saquinho-foto:nth-child(6n + 5) { --gira: -2.5deg; --sobe: 22px; }
+.saquinho-foto:nth-child(6n + 6) { --gira: 1.5deg; --sobe: -6px; }
 .saquinho-foto:hover,
 .saquinho-foto:focus-visible {
   rotate: 0deg;
-  translate: 0 -8px;
+  translate: 0 calc(var(--sobe) - 10px);
+  z-index: 2;
 }
 .saquinho-foto img,
 .saquinho-vazio {
@@ -550,7 +555,7 @@
   font-size: clamp(1.4rem, 2.6vw, 2.2rem);
   line-height: 1;
   white-space: nowrap;
-  animation: trilho 30s linear infinite;
+  animation: fita 30s linear infinite;
 }
 .fita-estrela {
   color: var(--folha);
@@ -565,17 +570,23 @@
     grid-row: auto;
     justify-self: start;
   }
+  .mural-fotos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  /* Onda menor e em 3 colunas no celular, para as fileiras não se encostarem. */
+  .mural-fotos {
+    row-gap: 1.6rem;
+  }
+  .saquinho-foto:nth-child(3n + 1) { --sobe: 8px; }
+  .saquinho-foto:nth-child(3n + 2) { --sobe: -6px; }
+  .saquinho-foto:nth-child(3n + 3) { --sobe: 12px; }
   .saquinho-foto {
-    width: 132px;
-    padding: 18px 7px;
+    --dente-foto: 7px;
+    padding: 16px 6px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .trilho {
-    overflow-x: auto;
-  }
-  .trilho-faixa,
   .fita-faixa {
     animation: none;
   }
