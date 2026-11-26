@@ -23,6 +23,8 @@ export function initCarrossel(cena: HTMLElement, scene: CenaSaquinho | null, sab
   const blocos = [...cena.querySelectorAll<HTMLElement>('article.capitulo')];
   const pontos = [...cena.querySelectorAll<HTMLElement>('.pontos li')];
   const revelar = cena.querySelector<HTMLElement>('.cena-revelar');
+  const palavra = cena.querySelector<HTMLElement>('.cena-palavra');
+  const palavraTexto = palavra?.querySelector<HTMLElement>('span') ?? null;
   const anunciar = cena.querySelector<HTMLElement>('[aria-live]');
   const anterior = cena.querySelector<HTMLButtonElement>('.seta-anterior');
   const proximo = cena.querySelector<HTMLButtonElement>('.seta-proximo');
@@ -75,7 +77,25 @@ export function initCarrossel(cena: HTMLElement, scene: CenaSaquinho | null, sab
     } else {
       pintar(s);
     }
+    trocarPalavra(s.nome);
     scene?.trocar(atual, direcao);
+  };
+
+  // Nome gigante do fundo: o antigo desce e some, o novo sobe já com o tamanho certo para caber.
+  const trocarPalavra = (nome: string) => {
+    if (!palavra || !palavraTexto) return;
+    gsap.killTweensOf(palavraTexto);
+    gsap.to(palavraTexto, {
+      yPercent: 40,
+      opacity: 0,
+      duration: 0.28,
+      ease: 'power2.in',
+      onComplete: () => {
+        palavraTexto.textContent = nome;
+        palavra.style.setProperty('--letras', String(nome.length));
+        gsap.fromTo(palavraTexto, { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.55, ease: 'power3.out' });
+      },
+    });
   };
 
   const clicarAnterior = () => ir(-1);
@@ -111,7 +131,7 @@ export function initCarrossel(cena: HTMLElement, scene: CenaSaquinho | null, sab
     cena.removeEventListener('pointerup', soltar);
     removeEventListener('resize', redimensionar);
     removeEventListener('orientationchange', redimensionar);
-    gsap.killTweensOf([...blocos, revelar]);
+    gsap.killTweensOf([...blocos, revelar, palavraTexto]);
     // Só o que o GSAP animou: 'all' apagaria o --cor inline de cada cartão.
     gsap.set(blocos, { clearProps: 'opacity,visibility,transform' });
     if (revelar) gsap.set(revelar, { clearProps: 'clipPath' });

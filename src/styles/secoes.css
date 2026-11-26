@@ -172,7 +172,7 @@
   background: radial-gradient(circle at 50% 55%, var(--cor) 0%, var(--cor-escura) 55%, var(--noite) 100%);
   clip-path: circle(0% at 50% 55%);
 }
-/* Palavra gigante atrás do saquinho, cortada embaixo. */
+/* Nome do sabor gigante atrás do saquinho, cortado embaixo; nomes longos encolhem para caber (--letras). */
 .modo-3d .cena-palavra {
   display: block;
   position: absolute;
@@ -183,15 +183,19 @@
   margin: 0;
   max-width: none;
   font-family: var(--display);
-  font-size: clamp(8rem, 29vw, 30rem);
+  font-size: min(29vw, 30rem, calc(150vw / var(--letras, 5)));
   line-height: 0.85;
   letter-spacing: -0.01em;
   white-space: nowrap;
+  text-transform: uppercase;
   color: color-mix(in srgb, var(--cor-atual) 45%, white);
   opacity: 0.35;
   transition: color 0.8s ease;
   pointer-events: none;
   user-select: none;
+}
+.modo-3d .cena-palavra span {
+  display: inline-block;
 }
 .modo-3d .cena-canvas {
   display: block;

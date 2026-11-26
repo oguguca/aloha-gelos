@@ -59,6 +59,25 @@ describe('initCarrossel', () => {
     expect(ativo()).toBe('apple');
   });
 
+  const palavra = () => cena.querySelector('.cena-palavra')!;
+
+  it('palavra gigante do fundo começa com o nome do primeiro sabor', () => {
+    expect(palavra().textContent).toBe('Coco');
+  });
+
+  it('palavra gigante troca para o nome do novo sabor', async () => {
+    cena.querySelector<HTMLButtonElement>('.seta-proximo')!.click();
+    await new Promise((r) => setTimeout(r, 700));
+    expect(palavra().textContent).toBe('Apple');
+  });
+
+  it('nome longo diminui a palavra para caber (--letras)', async () => {
+    cena.querySelector<HTMLButtonElement>('.seta-proximo')!.click();
+    cena.querySelector<HTMLButtonElement>('.seta-proximo')!.click();
+    await new Promise((r) => setTimeout(r, 700));
+    expect((palavra() as HTMLElement).style.getPropertyValue('--letras')).toBe(String('Pêssego com Morango'.length));
+  });
+
   it('mostra o nome do sabor atual para leitor de tela', () => {
     cena.querySelector<HTMLButtonElement>('.seta-proximo')!.click();
     expect(cena.querySelector('[aria-live]')?.textContent).toContain('Apple');
