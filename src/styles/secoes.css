@@ -172,7 +172,7 @@
   background: radial-gradient(circle at 50% 55%, var(--cor) 0%, var(--cor-escura) 55%, var(--noite) 100%);
   clip-path: circle(0% at 50% 55%);
 }
-/* Nome do sabor gigante atrás do saquinho, cortado embaixo; nomes longos encolhem para caber (--letras). */
+/* Nome do sabor gigante atrás do saquinho, cortado embaixo. Tamanho único para todos: cabe uma palavra de 7 letras. */
 .modo-3d .cena-palavra {
   display: block;
   position: absolute;
@@ -183,7 +183,7 @@
   margin: 0;
   max-width: none;
   font-family: var(--display);
-  font-size: min(29vw, 30rem, calc(150vw / var(--letras, 5)));
+  font-size: min(21vw, 24rem);
   line-height: 0.85;
   letter-spacing: -0.01em;
   white-space: nowrap;

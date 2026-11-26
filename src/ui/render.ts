@@ -113,7 +113,7 @@ function cena(ativos: Sabor[], wa: (m: string) => string): string {
       <div class="cena-quadro">
         <div class="cena-fundo" aria-hidden="true"></div>
         <div class="cena-revelar" aria-hidden="true"></div>
-        <p class="cena-palavra" aria-hidden="true" style="--letras:${primeiro.nome.length}"><span>${esc(primeiro.nome)}</span></p>
+        <p class="cena-palavra" aria-hidden="true"><span>${esc(primeiro.palavraFundo ?? primeiro.nome)}</span></p>
         <canvas class="cena-canvas" aria-hidden="true"></canvas>
         <h1 class="sr-only">Aloha Gelos: gelo saborizado em saquinho pro seu drink</h1>
         <div class="cena-textos">

@@ -77,12 +77,12 @@ export function initCarrossel(cena: HTMLElement, scene: CenaSaquinho | null, sab
     } else {
       pintar(s);
     }
-    trocarPalavra(s.nome);
+    trocarPalavra(s.palavraFundo ?? s.nome);
     scene?.trocar(atual, direcao);
   };
 
-  // Nome gigante do fundo: o antigo desce e some, o novo sobe já com o tamanho certo para caber.
-  const trocarPalavra = (nome: string) => {
+  // Nome gigante do fundo (mesmo tamanho para todos): o antigo desce e some, o novo sobe.
+  const trocarPalavra = (texto: string) => {
     if (!palavra || !palavraTexto) return;
     gsap.killTweensOf(palavraTexto);
     gsap.to(palavraTexto, {
@@ -91,8 +91,7 @@ export function initCarrossel(cena: HTMLElement, scene: CenaSaquinho | null, sab
       duration: 0.28,
       ease: 'power2.in',
       onComplete: () => {
-        palavraTexto.textContent = nome;
-        palavra.style.setProperty('--letras', String(nome.length));
+        palavraTexto.textContent = texto;
         gsap.fromTo(palavraTexto, { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.55, ease: 'power3.out' });
       },
     });

@@ -71,11 +71,15 @@ describe('initCarrossel', () => {
     expect(palavra().textContent).toBe('Apple');
   });
 
-  it('nome longo diminui a palavra para caber (--letras)', async () => {
+  it('sabor com nome longo usa a palavra curta do fundo (palavraFundo)', async () => {
     cena.querySelector<HTMLButtonElement>('.seta-proximo')!.click();
     cena.querySelector<HTMLButtonElement>('.seta-proximo')!.click();
     await new Promise((r) => setTimeout(r, 700));
-    expect((palavra() as HTMLElement).style.getPropertyValue('--letras')).toBe(String('Pêssego com Morango'.length));
+    expect(palavra().textContent).toBe('Pêssego');
+  });
+
+  it('todas as palavras do fundo cabem no tamanho único (até 7 letras)', () => {
+    for (const s of sabores) expect((s.palavraFundo ?? s.nome).length).toBeLessThanOrEqual(7);
   });
 
   it('mostra o nome do sabor atual para leitor de tela', () => {

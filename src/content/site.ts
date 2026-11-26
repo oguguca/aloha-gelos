@@ -34,6 +34,7 @@ export const site: SiteContent = {
       slug: 'pessego-morango',
       textura: { frente: '/sabores/pessego-morango-frente.png', verso: '/sabores/pessego-morango-frente.png' },
       nome: 'Pêssego com Morango',
+      palavraFundo: 'Pêssego',
       frase: 'A dupla mais doce do verão, no seu copo.',
       cor: '#f2a23a',
       corEscura: '#4a2a06',

@@ -8,6 +8,8 @@ export type Sabor = {
   corEscura: string;
   /** Caminhos das artes. Se faltar, a cena usa uma textura provisória. */
   textura?: { frente?: string; verso?: string };
+  /** Palavra gigante do fundo da vitrine (até 7 letras). Se faltar, usa o nome. */
+  palavraFundo?: string;
   /** Só sabores ativos aparecem no site. */
   ativo: boolean;
 };
