@@ -224,7 +224,7 @@
   align-items: center;
   justify-content: flex-start;
   gap: 0.6rem;
-  padding: calc(4.5rem + 5vh) 1.25rem 9vh;
+  padding: calc(4.5rem + 2.5vh) 1.25rem 9vh;
   border-radius: 0;
   background: none;
   text-align: center;
@@ -240,15 +240,15 @@
   text-shadow: 0 4px 30px rgb(0 0 0 / 0.3);
 }
 .modo-3d .capitulo p {
-  max-width: 34ch;
+  max-width: 46ch;
   font-size: var(--t-1);
   line-height: 1.35;
   opacity: 0.9;
 }
-/* Empurra o botão para baixo, abaixo do saquinho. */
+/* Desktop: botão logo abaixo da frase, no topo, para não cobrir o saquinho. */
 .modo-3d .capitulo .btn {
   justify-self: auto;
-  margin-top: auto;
+  margin-top: 0.4rem;
   background: var(--sol);
   color: var(--preto);
   font-size: var(--t-1);
@@ -324,6 +324,9 @@
   }
   .modo-3d .capitulo h2 {
     font-size: clamp(2.2rem, 11vw, 3rem);
+  }
+  .modo-3d .capitulo .btn {
+    margin-top: auto;
   }
   .modo-3d .capitulo p {
     font-size: 1rem;

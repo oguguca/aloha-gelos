@@ -2,6 +2,7 @@ import { gsap } from 'gsap';
 import {
   AmbientLight,
   DirectionalLight,
+  MathUtils,
   Mesh,
   MeshPhysicalMaterial,
   MeshStandardMaterial,
@@ -14,7 +15,7 @@ import {
 import type { Sabor } from '../content/types';
 import type { Qualidade } from '../lib/quality';
 import type { CenaSaquinho } from './carrossel';
-import { createPouchGeometry, fatorAltura } from './pouchGeometry';
+import { PROPORCAO_MALHA, createPouchGeometry, fatorAltura } from './pouchGeometry';
 import { ANGULO_SAIDA, posicaoNaRoda } from './roda';
 import { texturaProvisoria, texturaSabor } from './textures';
 
@@ -161,20 +162,24 @@ export class PouchScene implements CenaSaquinho {
 
   private atualizar(t: number) {
     const retrato = this.camera.aspect < 0.9;
-    const s = retrato ? 0.62 : 0.72;
-    // No celular o saquinho sobe um pouco para deixar espaço ao botão embaixo.
-    const centroY = retrato ? 0.1 : 0;
+    // Altura visível no plano do saquinho (unidades da cena).
+    const altura = 2 * Math.tan(MathUtils.degToRad(this.camera.fov / 2)) * this.camera.position.z;
+    // Desktop: grande e apoiado embaixo, como produto em vitrine. Celular: menor, no meio.
+    const s = retrato ? 0.62 : 0.86;
 
     this.saquinhos.forEach((p, k) => {
       if (!p.visible) return;
       const e = this.estados[k];
+      const fy = (p.userData.fy as number | undefined) ?? 1;
+      const alturaSaquinho = PROPORCAO_MALHA * s * fy;
+      const centroY = retrato ? 0.1 : -altura / 2 + altura * 0.03 + alturaSaquinho / 2;
       const roda = posicaoNaRoda(e.angulo, RAIO);
-      // Balanço suave em repouso, somado ao giro da troca.
-      p.rotation.y = e.giro + Math.sin(t * 0.6) * 0.28;
-      p.rotation.x = Math.sin(t * 0.8) * 0.05;
-      p.rotation.z = roda.inclinacao + Math.sin(t * 0.5) * 0.02;
-      p.position.set(roda.x, centroY + roda.y + Math.sin(t * 1.2) * 0.05, 0);
-      p.scale.set(s, s * ((p.userData.fy as number | undefined) ?? 1), s);
+      // Sem flutuar: só um giro lento e curto para o 3D continuar vivo.
+      p.rotation.y = e.giro + Math.sin(t * 0.5) * 0.12;
+      p.rotation.x = 0;
+      p.rotation.z = roda.inclinacao;
+      p.position.set(roda.x, centroY + roda.y, 0);
+      p.scale.set(s, s * fy, s);
     });
   }
 }
