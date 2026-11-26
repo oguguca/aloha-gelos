@@ -59,13 +59,31 @@ describe('renderPagina', () => {
 });
 
 describe('seção Instagram', () => {
-  it('tem título, botão do perfil e grade de 12 fotos', () => {
-    const sec = raiz.querySelector('#instagram')!;
-    expect(sec.querySelector('h2')?.textContent).toBe('Siga a gente no Instagram!');
-    const perfil = sec.querySelector<HTMLAnchorElement>('a.insta-perfil')!;
+  const sec = () => raiz.querySelector('#instagram')!;
+  // Cópias para o loop infinito ficam fora do leitor de tela e do Tab.
+  const fotosReais = (r: ParentNode) => [...r.querySelectorAll<HTMLAnchorElement>('.saquinho-foto:not([aria-hidden])')];
+
+  it('tem título, botão do perfil e as 12 fotos uma vez cada', () => {
+    expect(sec().querySelector('h2')?.textContent).toBe('Aloha no copo da galera');
+    const perfil = sec().querySelector<HTMLAnchorElement>('a.insta-perfil')!;
     expect(perfil.textContent?.trim()).toBe('@aloha_gelos');
     expect(perfil.href).toBe(site.instagram);
-    expect(sec.querySelectorAll('.insta-grade > a')).toHaveLength(12);
+    expect(fotosReais(sec())).toHaveLength(12);
+  });
+
+  it('duas fileiras que andam em sentidos opostos, com cópias escondidas para o loop', () => {
+    expect(sec().querySelectorAll('.trilho')).toHaveLength(2);
+    expect(sec().querySelector('.trilho-volta')).not.toBeNull();
+    const copias = sec().querySelectorAll<HTMLElement>('.saquinho-foto[aria-hidden="true"]');
+    // Cada fileira repete 4x (1 real + 3 cópias) para cobrir telas largas sem buraco.
+    expect(copias).toHaveLength(36);
+    copias.forEach((c) => expect(c.getAttribute('tabindex')).toBe('-1'));
+  });
+
+  it('fita com o @ do perfil é decorativa', () => {
+    const fita = sec().querySelector('.fita')!;
+    expect(fita.getAttribute('aria-hidden')).toBe('true');
+    expect(fita.textContent).toContain('@ALOHA_GELOS');
   });
 
   it('foto com arquivo vira <img> com alt; sem arquivo vira bloco colorido', () => {
@@ -75,10 +93,10 @@ describe('seção Instagram', () => {
     };
     const r = document.createElement('div');
     renderPagina(r, conteudo);
-    const tiles = r.querySelectorAll('.insta-grade > a');
-    expect(tiles[0].querySelector('img')?.getAttribute('alt')).toBe('Galera brindando com Aloha');
-    expect(tiles[1].querySelector('img')).toBeNull();
-    expect(tiles[1].classList.contains('insta-vazio')).toBe(true);
+    const fotos = fotosReais(r);
+    expect(fotos[0].querySelector('img')?.getAttribute('alt')).toBe('Galera brindando com Aloha');
+    expect(fotos[1].querySelector('img')).toBeNull();
+    expect(fotos[1].getAttribute('aria-label')).toBe('Sem foto ainda');
   });
 });
 

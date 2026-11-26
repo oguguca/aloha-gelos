@@ -1,4 +1,4 @@
-import type { Sabor, SiteContent } from '../content/types';
+import type { Foto, Sabor, SiteContent } from '../content/types';
 import { saboresAtivos } from '../lib/sabores';
 import { MSG, linkWhatsApp } from '../lib/whatsapp';
 import { icone } from './icones';
@@ -82,27 +82,42 @@ export function renderPagina(raiz: HTMLElement, conteudo: SiteContent): void {
   <a class="wa-flutuante" href="${wa(MSG.geral)}" target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp">${icone('whatsapp')}</a>`;
 }
 
-/** Grade colada de fotos no estilo do feed do Instagram. Sem arquivo, o bloco usa a cor de um sabor. */
+/**
+ * Instagram em formato Aloha: cada foto vira um "saquinho" (moldura na cor de um sabor,
+ * com selo serrilhado em cima e embaixo). Duas fileiras andam em sentidos opostos e uma fita
+ * com o @ passa entre elas. As cópias que fazem o loop sem emenda ficam fora do leitor de tela e do Tab.
+ */
 function instagram(conteudo: SiteContent, ativos: Sabor[]): string {
   const perfil = esc(conteudo.instagram);
-  const tiles = conteudo.fotos
-    .map((f, i) => {
-      if (f.src) {
-        return `<a href="${perfil}" target="_blank" rel="noopener"><img src="${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy"></a>`;
-      }
-      const s = ativos[i % Math.max(ativos.length, 1)];
-      const estilo = s ? ` style="--cor:${s.cor};--cor-escura:${s.corEscura}"` : '';
-      return `<a class="insta-vazio" href="${perfil}" target="_blank" rel="noopener" aria-label="${esc(f.alt)}"${estilo}></a>`;
-    })
-    .join('');
+  const foto = (f: Foto, i: number, copia: boolean) => {
+    const s = ativos[i % Math.max(ativos.length, 1)];
+    const cor = s ? ` style="--cor:${s.cor};--cor-escura:${s.corEscura}"` : '';
+    const oculto = copia ? ' aria-hidden="true" tabindex="-1"' : '';
+    const rotulo = f.src ? '' : ` aria-label="${esc(f.alt)}"`;
+    const miolo = f.src ? `<img src="${esc(f.src)}" alt="${copia ? '' : esc(f.alt)}" loading="lazy">` : '<span class="saquinho-vazio"></span>';
+    return `<a class="saquinho-foto" href="${perfil}" target="_blank" rel="noopener"${cor}${oculto}${rotulo}>${miolo}</a>`;
+  };
+  const metade = Math.ceil(conteudo.fotos.length / 2);
+  const fileira = (fotos: Foto[], inicio: number, classe: string) => {
+    const itens = (copia: boolean) => fotos.map((f, i) => foto(f, inicio + i, copia)).join('');
+    // Meia faixa = real + 1 cópia; a faixa inteira repete a metade (o loop anda -50%). Cobre telas de até ~2900px.
+    return `<div class="trilho ${classe}"><div class="trilho-faixa">${itens(false)}${itens(true)}${itens(true)}${itens(true)}</div></div>`;
+  };
+  const fita = Array.from({ length: 8 }, () => '<span>SIGA @ALOHA_GELOS</span><span class="fita-estrela">✦</span>').join('');
+
   return `
-    <section id="instagram" class="secao instagram"><div class="miolo">
-      <div class="insta-cabeca">
-        <h2>Siga a gente no Instagram!</h2>
+    <section id="instagram" class="secao instagram">
+      <div class="miolo insta-cabeca">
+        <h2>Aloha no copo da galera</h2>
+        <p>Praia, baile, show e churrasco. Marca a gente que seu drink aparece aqui.</p>
         <a class="btn insta-perfil" href="${perfil}" target="_blank" rel="noopener">@aloha_gelos</a>
       </div>
-      <div class="insta-grade">${tiles}</div>
-    </div></section>`;
+      <div class="insta-trilhos">
+        ${fileira(conteudo.fotos.slice(0, metade), 0, 'trilho-ida')}
+        <div class="fita" aria-hidden="true"><div class="fita-faixa">${fita}${fita}</div></div>
+        ${fileira(conteudo.fotos.slice(metade), metade, 'trilho-volta')}
+      </div>
+    </section>`;
 }
 
 function cena(ativos: Sabor[], wa: (m: string) => string): string {

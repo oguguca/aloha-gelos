@@ -426,63 +426,159 @@
   color: rgb(0 0 0 / 0.72);
 }
 
-/* Instagram: grade colada estilo feed, sobre verde palmeira */
+/* Instagram: fotos dentro de "saquinhos" em duas fileiras que andam, com a fita do @ no meio */
 .instagram {
   --fundo: var(--palmeira);
   color: var(--branco);
+  padding-left: 0;
+  padding-right: 0;
+  overflow-x: clip;
 }
 .insta-cabeca {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem 2rem;
-  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 0.75rem 2rem;
+  padding: 0 var(--margem);
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 .instagram h2 {
-  font-size: clamp(2.4rem, 5.2vw, 4rem);
-  line-height: 0.95;
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  line-height: 0.92;
+}
+.insta-cabeca p {
+  grid-column: 1;
+  font-size: var(--t-1);
+  opacity: 0.85;
 }
 .insta-perfil {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
   background: var(--sol);
   color: var(--preto);
   font-size: var(--t-1);
-  padding: 0.7em 1.6em;
-  border-radius: 14px;
 }
-.insta-grade {
+
+.insta-trilhos {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 3px;
+  gap: 1.4rem;
+  rotate: -3deg;
+  margin: 0 -4vw;
 }
-.insta-grade > a {
-  position: relative;
-  display: block;
-  aspect-ratio: 4 / 5;
+.trilho {
   overflow: hidden;
-  background: radial-gradient(circle at 35% 30%, var(--cor, var(--folha)), var(--cor-escura, var(--noite)));
+  padding: 0.6rem 0;
 }
-.insta-grade img {
+.trilho-faixa {
+  display: flex;
+  gap: clamp(0.9rem, 1.6vw, 1.5rem);
+  width: max-content;
+  animation: trilho 48s linear infinite;
+}
+.trilho-volta .trilho-faixa {
+  animation-direction: reverse;
+  animation-duration: 56s;
+}
+.insta-trilhos:hover .trilho-faixa,
+.insta-trilhos:focus-within .trilho-faixa {
+  animation-play-state: paused;
+}
+@keyframes trilho {
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* A moldura é o próprio saquinho: cor do sabor e selo serrilhado em cima e embaixo. */
+.saquinho-foto {
+  --dente-foto: 9px;
+  flex: none;
+  display: block;
+  width: clamp(150px, 15vw, 220px);
+  padding: 22px 9px;
+  background: linear-gradient(var(--cor, var(--folha)), var(--cor-escura, var(--palmeira)));
+  -webkit-mask:
+    conic-gradient(from 135deg at top, #000 90deg, #0000 0) top / calc(var(--dente-foto) * 2) var(--dente-foto) repeat-x,
+    conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) bottom / calc(var(--dente-foto) * 2) var(--dente-foto) repeat-x,
+    linear-gradient(#000 0 0) center / 100% calc(100% - var(--dente-foto) * 2) no-repeat;
+  mask:
+    conic-gradient(from 135deg at top, #000 90deg, #0000 0) top / calc(var(--dente-foto) * 2) var(--dente-foto) repeat-x,
+    conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) bottom / calc(var(--dente-foto) * 2) var(--dente-foto) repeat-x,
+    linear-gradient(#000 0 0) center / 100% calc(100% - var(--dente-foto) * 2) no-repeat;
+  transition: translate 0.25s ease, rotate 0.25s ease;
+}
+.saquinho-foto:nth-child(odd) {
+  rotate: -2deg;
+}
+.saquinho-foto:nth-child(even) {
+  rotate: 2.5deg;
+  translate: 0 10px;
+}
+.saquinho-foto:hover,
+.saquinho-foto:focus-visible {
+  rotate: 0deg;
+  translate: 0 -8px;
+}
+.saquinho-foto img,
+.saquinho-vazio {
+  display: block;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
-  transition: scale 0.4s ease;
+  border-radius: 4px;
 }
-.insta-grade > a:hover img {
-  scale: 1.05;
+.saquinho-vazio {
+  background: rgb(255 255 255 / 0.15);
 }
-.insta-grade > a:focus-visible {
-  outline-offset: -3px;
+
+/* Fita amarela com o @, atravessando entre as fileiras */
+.fita {
+  overflow: hidden;
+  background: var(--sol);
+  color: var(--preto);
+  rotate: 1.5deg;
+  padding: 0.55rem 0;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.3);
 }
-/* Bloco sem foto: logo da marca discreto, até chegarem as fotos reais */
-.insta-vazio::after {
-  content: 'Aloha';
-  position: absolute;
-  inset: auto 0 0.8rem;
-  text-align: center;
+.fita-faixa {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  width: max-content;
   font-family: var(--display);
-  font-size: 1.3rem;
-  color: rgb(255 255 255 / 0.55);
+  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+  line-height: 1;
+  white-space: nowrap;
+  animation: trilho 30s linear infinite;
+}
+.fita-estrela {
+  color: var(--folha);
+}
+
+@media (max-width: 767px) {
+  .insta-cabeca {
+    grid-template-columns: 1fr;
+  }
+  .insta-perfil {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+  .saquinho-foto {
+    width: 132px;
+    padding: 18px 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trilho {
+    overflow-x: auto;
+  }
+  .trilho-faixa,
+  .fita-faixa {
+    animation: none;
+  }
 }
 
 /* Revenda: amarelo sol */
@@ -613,9 +709,6 @@
   }
   .beneficios-cabeca {
     position: static;
-  }
-  .insta-grade {
-    grid-template-columns: repeat(3, 1fr);
   }
   .revenda-pilha {
     height: 260px;

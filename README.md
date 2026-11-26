@@ -42,9 +42,9 @@ São 9 sabores no total, e 3 ficam como modelo (`sabor-7`, `sabor-8`, `sabor-9`,
 
 A cena 3D (capítulos, pontos e alinhamento final) se ajusta sozinha. Rode `npm test`: ele avisa se faltar nome ou se a cor estiver em formato errado.
 
-### Fotos da seção "Siga a gente no Instagram"
+### Fotos da seção "Aloha no copo da galera" (Instagram)
 
-- A grade tem 12 fotos: 6×2 no computador e 3×4 no celular.
+- São 12 fotos em duas fileiras que andam sozinhas (6 em cada), cada uma dentro de uma moldura de saquinho na cor de um sabor.
 - Coloque as fotos em `public/instagram/` no formato **retrato 4:5**, por exemplo 1080×1350.
 - Em `fotos`, dentro de [src/content/site.ts](src/content/site.ts), preencha `src` e `alt` de cada uma:
 
