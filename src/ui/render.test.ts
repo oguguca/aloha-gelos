@@ -83,6 +83,31 @@ describe('seção Instagram', () => {
 });
 
 
+describe('melhorias de design', () => {
+  it('tem link para pular para o conteúdo', () => {
+    const pular = raiz.querySelector<HTMLAnchorElement>('a.pular')!;
+    expect(pular.getAttribute('href')).toBe('#conteudo');
+    expect(raiz.querySelector('main#conteudo')).not.toBeNull();
+  });
+
+  it('revenda mostra para quem é, em selos', () => {
+    const selos = [...raiz.querySelectorAll('#revenda .revenda-publico li')].map((l) => l.textContent);
+    expect(selos).toEqual(['Bares', 'Adegas', 'Quiosques', 'Distribuidoras']);
+  });
+
+  it('dúvidas terminam com saída para o WhatsApp', () => {
+    const a = raiz.querySelector<HTMLAnchorElement>('#duvidas .duvidas-wa')!;
+    expect(a.href).toContain('wa.me/');
+  });
+
+  it('rodapé tem convite final para pedir e links das seções', () => {
+    const cta = raiz.querySelector<HTMLAnchorElement>('.rodape .rodape-cta a.btn')!;
+    expect(cta.href).toContain(encodeURIComponent(MSG.geral));
+    const links = [...raiz.querySelectorAll<HTMLAnchorElement>('.rodape nav a')].map((a) => a.getAttribute('href'));
+    expect(links).toEqual(['#cena', '#beneficios', '#revenda', '#duvidas']);
+  });
+});
+
 describe('initFaq', () => {
   it('abre a resposta ao clicar na pergunta', () => {
     initFaq(raiz);

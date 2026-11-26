@@ -13,6 +13,7 @@ export function renderPagina(raiz: HTMLElement, conteudo: SiteContent): void {
   const wa = (msg: string) => esc(linkWhatsApp(conteudo.whatsapp, msg));
 
   raiz.innerHTML = `
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo">
     <a class="marca" href="#" aria-label="Aloha Gelos, início">${marca}</a>
     <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">
@@ -27,7 +28,7 @@ export function renderPagina(raiz: HTMLElement, conteudo: SiteContent): void {
     </nav>
   </header>
 
-  <main>
+  <main id="conteudo">
     ${ativos.length ? cena(ativos, wa) : ''}
 
     <section id="beneficios" class="secao beneficios"><div class="miolo">
@@ -48,6 +49,9 @@ export function renderPagina(raiz: HTMLElement, conteudo: SiteContent): void {
       <div class="revenda-texto">
         <h2>${esc(conteudo.revenda.titulo)}</h2>
         <p>${esc(conteudo.revenda.texto)}</p>
+        <ul class="revenda-publico" aria-label="Para quem é">
+          <li>Bares</li><li>Adegas</li><li>Quiosques</li><li>Distribuidoras</li>
+        </ul>
         <a class="btn btn-escuro" href="${wa(MSG.revenda)}" target="_blank" rel="noopener">Quero revender</a>
       </div>
       <div class="revenda-pilha" aria-hidden="true">
@@ -56,7 +60,11 @@ export function renderPagina(raiz: HTMLElement, conteudo: SiteContent): void {
     </div></section>
 
     <section id="duvidas" class="secao duvidas"><div class="miolo">
-      <h2>Dúvidas</h2>
+      <div class="duvidas-cabeca">
+        <h2>Dúvidas</h2>
+        <p>Não achou sua resposta? A gente responde rapidinho.</p>
+        <a class="btn duvidas-wa" href="${wa(MSG.geral)}" target="_blank" rel="noopener">${icone('whatsapp')}Chamar no WhatsApp</a>
+      </div>
       <div class="faq">
         ${conteudo.faq
           .map(
@@ -71,10 +79,22 @@ export function renderPagina(raiz: HTMLElement, conteudo: SiteContent): void {
   </main>
 
   <footer class="secao rodape"><div class="miolo">
-    <a class="marca" href="#">${marca}</a>
-    <div class="rodape-links">
-      <a href="${wa(MSG.geral)}" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="${esc(conteudo.instagram)}" target="_blank" rel="noopener">Instagram</a>
+    <div class="rodape-cta">
+      <h2>Bateu vontade de um drink gelado?</h2>
+      <a class="btn" href="${wa(MSG.geral)}" target="_blank" rel="noopener">${icone('whatsapp')}Pedir pelo WhatsApp</a>
+    </div>
+    <div class="rodape-base">
+      <a class="marca" href="#" aria-label="Aloha Gelos, início">${marca}</a>
+      <nav aria-label="Rodapé">
+        <a href="#cena">Sabores</a>
+        <a href="#beneficios">Por que Aloha</a>
+        <a href="#revenda">Revenda</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <div class="rodape-sociais">
+        <a href="${wa(MSG.geral)}" target="_blank" rel="noopener" aria-label="WhatsApp da Aloha Gelos">${icone('whatsapp')}</a>
+        <a href="${esc(conteudo.instagram)}" target="_blank" rel="noopener" aria-label="Instagram @aloha_gelos">${icone('instagram')}</a>
+      </div>
     </div>
     <p class="rodape-direitos">© ${new Date().getFullYear()} Aloha Gelos</p>
   </div></footer>

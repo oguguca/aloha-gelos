@@ -45,8 +45,11 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+/* Botão principal em amarelo, igual à vitrine e ao Instagram. */
 .btn-pedir {
   padding: 0.6em 1.2em;
+  background: var(--sol);
+  color: var(--preto);
 }
 
 .menu-botao {
@@ -406,9 +409,9 @@
 .beneficios li {
   display: grid;
   grid-template-columns: auto 1fr;
-  column-gap: 1.25rem;
-  row-gap: 0.35rem;
-  padding: 1.6rem 0;
+  column-gap: 1.5rem;
+  row-gap: 0.4rem;
+  padding: 1.9rem 0;
   border-top: 2px solid rgb(13 51 32 / 0.14);
 }
 .beneficios li:last-child {
@@ -416,14 +419,20 @@
 }
 .beneficios .icone {
   grid-row: span 2;
-  color: var(--folha);
+  width: 60px;
+  height: 60px;
+  padding: 13px;
+  border-radius: 18px;
+  background: var(--sol);
+  color: var(--preto);
 }
 .beneficios h3 {
   font-size: var(--t-2);
   color: var(--palmeira);
 }
 .beneficios li p {
-  color: rgb(0 0 0 / 0.72);
+  font-size: 1.05em;
+  color: rgb(0 0 0 / 0.78);
 }
 
 /* Instagram: grade colada estilo feed, sobre verde palmeira */
@@ -577,6 +586,40 @@
   color: rgb(0 0 0 / 0.75);
 }
 
+/* Revenda: para quem é, em selos */
+.revenda-publico {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.revenda-publico li {
+  padding: 0.35em 0.95em;
+  border: 2px solid var(--preto);
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+/* Dúvidas: título com saída para o WhatsApp */
+.duvidas-cabeca {
+  position: sticky;
+  top: 6rem;
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+.duvidas-cabeca p {
+  font-size: var(--t-1);
+  line-height: 1.4;
+  max-width: 24ch;
+}
+.duvidas-wa {
+  background: var(--palmeira);
+  color: var(--branco);
+}
+
 /* ---------- Rodapé ---------- */
 .rodape {
   --fundo: var(--preto);
@@ -584,24 +627,73 @@
   padding-top: 3.5rem;
   padding-bottom: 6rem;
 }
-.rodape .miolo {
+.rodape-cta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1.5rem 2rem;
+  padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  border-bottom: 1px solid rgb(255 255 255 / 0.15);
+}
+.rodape-cta h2 {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 0.95;
+  max-width: 14ch;
+}
+.rodape-cta .btn {
+  background: var(--sol);
+  color: var(--preto);
+  font-size: var(--t-1);
+}
+.rodape-base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  padding: 2rem 0 1.25rem;
 }
 .rodape .marca-nome {
-  font-size: var(--t-4);
+  font-size: var(--t-3);
 }
-.rodape-links {
+.rodape nav {
   display: flex;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
   font-weight: 600;
 }
+.rodape nav a {
+  text-decoration: none;
+  opacity: 0.8;
+}
+.rodape nav a:hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.rodape-sociais {
+  display: flex;
+  gap: 0.75rem;
+}
+.rodape-sociais a {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.1);
+  transition: background 0.2s;
+}
+.rodape-sociais a:hover {
+  background: var(--folha);
+}
+.rodape-sociais .icone {
+  width: 22px;
+  height: 22px;
+}
 .rodape-direitos {
-  width: 100%;
-  opacity: 0.6;
+  opacity: 0.55;
   font-size: 0.875rem;
 }
 
@@ -611,7 +703,8 @@
   .revenda .miolo {
     grid-template-columns: 1fr;
   }
-  .beneficios-cabeca {
+  .beneficios-cabeca,
+  .duvidas-cabeca {
     position: static;
   }
   .insta-grade {
