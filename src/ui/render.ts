@@ -82,34 +82,42 @@ export function renderPagina(raiz: HTMLElement, conteudo: SiteContent): void {
   <a class="wa-flutuante" href="${wa(MSG.geral)}" target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp">${icone('whatsapp')}</a>`;
 }
 
+/** Posições de destaque: nessa ordem, 3 grandes (2×2) + 3 verticais (1×2) + 6 quadradas fecham 6×4 exato, sem buraco. */
+const GRANDES = new Set([0, 8, 10]);
+const ALTAS = new Set([2, 4, 7]);
+
 /**
- * Instagram em formato Aloha: mural com cada foto uma única vez, dentro de um "saquinho"
- * (moldura na cor de um sabor, com selo serrilhado em cima e embaixo), espalhadas em onda.
- * Uma fita amarela com o @ atravessa o mural por trás das fotos.
+ * Instagram em mosaico (bento): cada foto uma única vez, sem moldura nem efeito por cima.
+ * Algumas fotos ganham destaque (grandes ou verticais) para o olho ter onde pousar.
  */
 function instagram(conteudo: SiteContent, ativos: Sabor[]): string {
   const perfil = esc(conteudo.instagram);
   const fotos = conteudo.fotos
     .map((f: Foto, i) => {
+      const forma = GRANDES.has(i) ? ' grande' : ALTAS.has(i) ? ' alta' : '';
       const s = ativos[i % Math.max(ativos.length, 1)];
       const cor = s ? ` style="--cor:${s.cor};--cor-escura:${s.corEscura}"` : '';
-      const rotulo = f.src ? '' : ` aria-label="${esc(f.alt)}"`;
-      const miolo = f.src ? `<img src="${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy">` : '<span class="saquinho-vazio"></span>';
-      return `<a class="saquinho-foto" href="${perfil}" target="_blank" rel="noopener"${cor}${rotulo}>${miolo}</a>`;
+      if (!f.src) {
+        return `<a class="insta-foto${forma} insta-vazio" href="${perfil}" target="_blank" rel="noopener" aria-label="${esc(f.alt)}"${cor}></a>`;
+      }
+      return `<a class="insta-foto${forma}" href="${perfil}" target="_blank" rel="noopener">
+        <img src="${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy">
+        <span class="insta-ver" aria-hidden="true">${icone('instagram')}Ver no Instagram</span>
+      </a>`;
     })
     .join('');
-  const fita = Array.from({ length: 8 }, () => '<span>SIGA @ALOHA_GELOS</span><span class="fita-estrela">✦</span>').join('');
 
   return `
     <section id="instagram" class="secao instagram">
-      <div class="miolo insta-cabeca">
-        <h2>Aloha no copo da galera</h2>
-        <p>Praia, baile, show e churrasco. Marca a gente que seu drink aparece aqui.</p>
-        <a class="btn insta-perfil" href="${perfil}" target="_blank" rel="noopener">@aloha_gelos</a>
-      </div>
-      <div class="mural">
-        <div class="fita" aria-hidden="true"><div class="fita-faixa">${fita}${fita}</div></div>
-        <div class="mural-fotos">${fotos}</div>
+      <div class="miolo">
+        <div class="insta-cabeca">
+          <div>
+            <h2>Aloha no copo da galera</h2>
+            <p>Praia, baile, show e churrasco. Marca a gente que seu drink aparece aqui.</p>
+          </div>
+          <a class="btn insta-perfil" href="${perfil}" target="_blank" rel="noopener">${icone('instagram')}@aloha_gelos</a>
+        </div>
+        <div class="insta-bento">${fotos}</div>
       </div>
     </section>`;
 }

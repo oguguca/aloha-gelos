@@ -60,28 +60,30 @@ describe('renderPagina', () => {
 
 describe('seção Instagram', () => {
   const sec = () => raiz.querySelector('#instagram')!;
-  const fotosReais = (r: ParentNode) => [...r.querySelectorAll<HTMLAnchorElement>('.saquinho-foto')];
+  const fotos = (r: ParentNode) => [...r.querySelectorAll<HTMLAnchorElement>('.insta-bento > a')];
 
-  it('tem título, botão do perfil e as 12 fotos uma vez cada', () => {
+  it('tem título, botão do perfil e mosaico com as 12 fotos', () => {
     expect(sec().querySelector('h2')?.textContent).toBe('Aloha no copo da galera');
     const perfil = sec().querySelector<HTMLAnchorElement>('a.insta-perfil')!;
     expect(perfil.textContent?.trim()).toBe('@aloha_gelos');
     expect(perfil.href).toBe(site.instagram);
-    expect(fotosReais(sec())).toHaveLength(12);
+    expect(fotos(sec())).toHaveLength(12);
   });
 
-  it('mural sem repetição: cada foto aparece uma única vez', () => {
-    expect(sec().querySelector('.mural')).not.toBeNull();
-    expect(sec().querySelectorAll('.saquinho-foto')).toHaveLength(12);
-    expect(sec().querySelectorAll('.saquinho-foto[aria-hidden]')).toHaveLength(0);
-    const srcs = [...sec().querySelectorAll('.saquinho-foto img')].map((i) => i.getAttribute('src'));
-    expect(new Set(srcs).size).toBe(srcs.length);
+  it('cada foto aparece uma única vez, sem cópias escondidas', () => {
+    const srcs = fotos(sec()).map((a) => a.querySelector('img')?.getAttribute('src'));
+    expect(new Set(srcs).size).toBe(12);
+    expect(sec().querySelectorAll('[aria-hidden="true"] img')).toHaveLength(0);
   });
 
-  it('fita com o @ do perfil é decorativa', () => {
-    const fita = sec().querySelector('.fita')!;
-    expect(fita.getAttribute('aria-hidden')).toBe('true');
-    expect(fita.textContent).toContain('@ALOHA_GELOS');
+  it('mosaico com destaques: 3 grandes e 3 verticais (fecha 6×4 sem buraco)', () => {
+    expect(sec().querySelectorAll('.insta-bento > .grande')).toHaveLength(3);
+    expect(sec().querySelectorAll('.insta-bento > .alta')).toHaveLength(3);
+  });
+
+  it('sem fita nem molduras sobre as fotos', () => {
+    expect(sec().querySelector('.fita')).toBeNull();
+    expect(sec().querySelector('.saquinho-foto')).toBeNull();
   });
 
   it('foto com arquivo vira <img> com alt; sem arquivo vira bloco colorido', () => {
@@ -91,10 +93,10 @@ describe('seção Instagram', () => {
     };
     const r = document.createElement('div');
     renderPagina(r, conteudo);
-    const fotos = fotosReais(r);
-    expect(fotos[0].querySelector('img')?.getAttribute('alt')).toBe('Galera brindando com Aloha');
-    expect(fotos[1].querySelector('img')).toBeNull();
-    expect(fotos[1].getAttribute('aria-label')).toBe('Sem foto ainda');
+    const f = fotos(r);
+    expect(f[0].querySelector('img')?.getAttribute('alt')).toBe('Galera brindando com Aloha');
+    expect(f[1].querySelector('img')).toBeNull();
+    expect(f[1].getAttribute('aria-label')).toBe('Sem foto ainda');
   });
 });
 
